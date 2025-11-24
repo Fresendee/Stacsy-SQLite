@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Assinatura | Stacsy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .subscription-card {
+            border: none;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .subscription-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        .subscription-header h2 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        .subscription-body {
+            padding: 2rem;
+        }
+        .status-badge {
+            font-size: 1.2rem;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+        }
+        .status-active {
+            background-color: #28a745;
+            color: white;
+        }
+        .status-expired {
+            background-color: #dc3545;
+            color: white;
+        }
+        .status-none {
+            background-color: #6c757d;
+            color: white;
+        }
+        .info-row {
+            padding: 1rem 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #6c757d;
+        }
+        .info-value {
+            font-size: 1.1rem;
+            color: #212529;
+        }
+        .days-remaining {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .progress-custom {
+            height: 30px;
+            border-radius: 15px;
+        }
+        .alert-subscription {
+            border-radius: 10px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-shop"></i> Stacsy
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="bi bi-house"></i> Início
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/my-subscription.html">
+                            <i class="bi bi-calendar-check"></i> Minha Assinatura
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link" id="userEmail"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="logout()">
+                            <i class="bi bi-box-arrow-right"></i> Sair
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="mb-4">
+                    <i class="bi bi-person-circle"></i> Meu Perfil e Assinatura
+                </h1>
+
+                <!-- Loading -->
+                <div id="loading" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Carregando...</span>
+                    </div>
+                </div>
+
+                <!-- Subscription Card -->
+                <div id="subscriptionContent" style="display: none;">
+                    <div class="subscription-card mb-4">
+                        <div class="subscription-header">
+                            <h2><i class="bi bi-calendar-check"></i> Minha Assinatura</h2>
+                            <p class="mb-0">Status atual da sua assinatura</p>
+                        </div>
+                        <div class="subscription-body">
+                            <div class="text-center mb-4">
+                                <span id="statusBadge" class="status-badge"></span>
+                            </div>
+
+                            <div id="activeSubscriptionInfo" style="display: none;">
+                                <div class="text-center mb-4">
+                                    <div class="days-remaining" id="daysRemaining">0</div>
+                                    <p class="text-muted">dias restantes</p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label">Progresso da assinatura</label>
+                                    <div class="progress progress-custom">
+                                        <div id="progressBar" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="info-row">
+                                    <div class="row">
+                                        <div class="col-6 info-label">Data de Início</div>
+                                        <div class="col-6 text-end info-value" id="startDate">-</div>
+                                    </div>
+                                </div>
+
+                                <div class="info-row">
+                                    <div class="row">
+                                        <div class="col-6 info-label">Data de Término</div>
+                                        <div class="col-6 text-end info-value" id="endDate">-</div>
+                                    </div>
+                                </div>
+
+                                <div class="info-row">
+                                    <div class="row">
+                                        <div class="col-6 info-label">Renovação Automática</div>
+                                        <div class="col-6 text-end info-value" id="autoRenew">-</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="noSubscriptionInfo" style="display: none;">
+                                <div class="alert alert-subscription alert-warning">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                    <strong>Você não possui uma assinatura ativa.</strong>
+                                    <p class="mb-0 mt-2">Entre em contato com o suporte para adquirir uma assinatura.</p>
+                                </div>
+                            </div>
+
+                            <div id="expiredSubscriptionInfo" style="display: none;">
+                                <div class="alert alert-subscription alert-danger">
+                                    <i class="bi bi-x-circle"></i>
+                                    <strong>Sua assinatura expirou!</strong>
+                                    <p class="mb-0 mt-2">Entre em contato com o suporte para renovar sua assinatura.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Info Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-person"></i> Informações do Usuário</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <div class="row">
+                                    <div class="col-6 info-label">Email</div>
+                                    <div class="col-6 text-end info-value" id="userEmailInfo">-</div>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <div class="row">
+                                    <div class="col-6 info-label">Nome Completo</div>
+                                    <div class="col-6 text-end info-value" id="userFullName">-</div>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <div class="row">
+                                    <div class="col-6 info-label">Tipo de Conta</div>
+                                    <div class="col-6 text-end info-value" id="userType">-</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subscription History -->
+                    <div class="card mt-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-clock-history"></i> Histórico de Assinaturas</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="historyLoading" class="text-center py-3">
+                                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                    <span class="visually-hidden">Carregando...</span>
+                                </div>
+                            </div>
+                            <div id="historyContent" style="display: none;">
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Status</th>
+                                                <th>Início</th>
+                                                <th>Término</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="historyTableBody">
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await checkAuth();
+            await loadSubscription();
+            await loadHistory();
+        });
+
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/auth/me', {
+                    credentials: 'include'
+                });
+
+                if (!response.ok) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                const data = await response.json();
+                currentUser = data.user;
+
+                document.getElementById('userEmail').textContent = currentUser.email;
+                document.getElementById('userEmailInfo').textContent = currentUser.email;
+                document.getElementById('userFullName').textContent = currentUser.full_name || '-';
+                document.getElementById('userType').textContent = currentUser.is_admin ? 'Administrador' : 'Usuário';
+            } catch (error) {
+                console.error('Erro ao verificar autenticação:', error);
+                window.location.href = '/login.html';
+            }
+        }
+
+        async function loadSubscription() {
+            const loading = document.getElementById('loading');
+            const content = document.getElementById('subscriptionContent');
+
+            try {
+                const response = await fetch('/api/subscriptions/my-subscription', {
+                    credentials: 'include'
+                });
+
+                if (!response.ok) throw new Error('Erro ao carregar assinatura');
+
+                const data = await response.json();
+                const subscription = data.subscription;
+
+                loading.style.display = 'none';
+                content.style.display = 'block';
+
+                if (!subscription) {
+                    showNoSubscription();
+                    return;
+                }
+
+                const now = new Date();
+                const endDate = new Date(subscription.end_date);
+                const startDate = new Date(subscription.start_date);
+                const isActive = endDate > now && subscription.status === 'active';
+
+                if (isActive) {
+                    showActiveSubscription(subscription, now, startDate, endDate);
+                } else {
+                    showExpiredSubscription(subscription);
+                }
+
+            } catch (error) {
+                console.error('Erro ao carregar assinatura:', error);
+                loading.style.display = 'none';
+                content.style.display = 'block';
+                showNoSubscription();
+            }
+        }
+
+        function showActiveSubscription(subscription, now, startDate, endDate) {
+            document.getElementById('activeSubscriptionInfo').style.display = 'block';
+            document.getElementById('noSubscriptionInfo').style.display = 'none';
+            document.getElementById('expiredSubscriptionInfo').style.display = 'none';
+
+            const statusBadge = document.getElementById('statusBadge');
+            statusBadge.textContent = 'Ativa';
+            statusBadge.className = 'status-badge status-active';
+
+            // Calcular dias restantes
+            const daysRemaining = Math.ceil((endDate - now) / (1000 * 60 * 60 * 24));
+            document.getElementById('daysRemaining').textContent = daysRemaining;
+
+            // Calcular progresso
+            const totalDays = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+            const daysPassed = totalDays - daysRemaining;
+            const progress = (daysPassed / totalDays) * 100;
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = progress + '%';
+            
+            if (progress > 80) {
+                progressBar.className = 'progress-bar bg-danger';
+            } else if (progress > 50) {
+                progressBar.className = 'progress-bar bg-warning';
+            } else {
+                progressBar.className = 'progress-bar bg-success';
+            }
+
+            // Datas
+            document.getElementById('startDate').textContent = formatDate(subscription.start_date);
+            document.getElementById('endDate').textContent = formatDate(subscription.end_date);
+            document.getElementById('autoRenew').textContent = subscription.auto_renew ? 'Sim' : 'Não';
+        }
+
+        function showExpiredSubscription(subscription) {
+            document.getElementById('activeSubscriptionInfo').style.display = 'none';
+            document.getElementById('noSubscriptionInfo').style.display = 'none';
+            document.getElementById('expiredSubscriptionInfo').style.display = 'block';
+
+            const statusBadge = document.getElementById('statusBadge');
+            statusBadge.textContent = 'Expirada';
+            statusBadge.className = 'status-badge status-expired';
+        }
+
+        function showNoSubscription() {
+            document.getElementById('activeSubscriptionInfo').style.display = 'none';
+            document.getElementById('noSubscriptionInfo').style.display = 'block';
+            document.getElementById('expiredSubscriptionInfo').style.display = 'none';
+
+            const statusBadge = document.getElementById('statusBadge');
+            statusBadge.textContent = 'Sem Assinatura';
+            statusBadge.className = 'status-badge status-none';
+        }
+
+        async function loadHistory() {
+            const loading = document.getElementById('historyLoading');
+            const content = document.getElementById('historyContent');
+            const tbody = document.getElementById('historyTableBody');
+
+            try {
+                const response = await fetch('/api/subscriptions/my-history', {
+                    credentials: 'include'
+                });
+
+                if (!response.ok) throw new Error('Erro ao carregar histórico');
+
+                const data = await response.json();
+                const subscriptions = data.subscriptions;
+
+                loading.style.display = 'none';
+                content.style.display = 'block';
+
+                if (subscriptions.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted">Nenhum histórico disponível</td></tr>';
+                    return;
+                }
+
+                subscriptions.forEach(sub => {
+                    const row = document.createElement('tr');
+                    const statusClass = sub.status === 'active' ? 'success' : sub.status === 'expired' ? 'danger' : 'secondary';
+                    
+                    row.innerHTML = `
+                        <td><span class="badge bg-${statusClass}">${getStatusText(sub.status)}</span></td>
+                        <td>${formatDate(sub.start_date)}</td>
+                        <td>${formatDate(sub.end_date)}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+
+            } catch (error) {
+                console.error('Erro ao carregar histórico:', error);
+                loading.style.display = 'none';
+                content.style.display = 'block';
+                tbody.innerHTML = '<tr><td colspan="3" class="text-center text-danger">Erro ao carregar histórico</td></tr>';
+            }
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('pt-BR') + ' ' + date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'active': 'Ativa',
+                'expired': 'Expirada',
+                'cancelled': 'Cancelada'
+            };
+            return statusMap[status] || status;
+        }
+
+        function logout() {
+            fetch('/api/auth/logout', {
+                method: 'POST',
+                credentials: 'include'
+            }).then(() => {
+                window.location.href = '/login.html';
+            });
+        }
+    </script>
+</body>
+</html>

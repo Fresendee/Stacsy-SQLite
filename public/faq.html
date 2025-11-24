@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Perguntas Frequentes | Stacsy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #0a0a0a;
+            border-bottom: 1px solid #1a1a2e;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #e0e0e0;
+            text-decoration: none;
+        }
+
+        .logo-text {
+            background: linear-gradient(90deg, #ff6b6b 0%, #ff6b6b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, #00ff88, #00ccff);
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #0a0a0a;
+            font-size: 0.9rem;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .page-container {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #5b6fff 0%, #00ccff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: #a0a0a0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: linear-gradient(135deg, #1a1a2e 0%, #15151f 100%);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            border: 1px solid #2a2a3e;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: #5b6fff;
+            box-shadow: 0 8px 24px rgba(91, 111, 255, 0.15);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #e0e0e0;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            background: rgba(91, 111, 255, 0.1);
+            color: #5b6fff;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+            color: #a0a0a0;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .faq-answer p {
+            padding-bottom: 1rem;
+        }
+
+        .faq-answer a {
+            color: #5b6fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .faq-answer a:hover {
+            color: #00ff88;
+            text-decoration: underline;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding-top: 1rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-item.active .faq-question {
+            color: #5b6fff;
+            background: rgba(91, 111, 255, 0.1);
+        }
+
+        .faq-toggle-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            color: #5b6fff;
+        }
+
+        .faq-item.active .faq-toggle-icon {
+            transform: rotate(45deg);
+        }
+
+        footer {
+            background: #0a0a0a;
+            border-top: 1px solid #1a1a2e;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #ffffff;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section ul li a {
+            color: #a0a0a0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #5b6fff;
+        }
+
+        .footer-section p {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo-icon {
+            background: linear-gradient(135deg, #00ff88, #00ccff);
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #0a0a0a;
+            font-size: 0.9rem;
+        }
+
+        .footer-logo-text {
+            color: #ff9966;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .footer-divider {
+            border-top: 1px solid #1a1a2e;
+            padding-top: 2rem;
+            margin-top: 2rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            color: #808080;
+            font-size: 0.85rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            color: #a0a0a0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 1.2rem;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .footer-social a:hover {
+            color: #5b6fff;
+        }
+
+        .footer-social svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .page-container {
+                margin: 2rem auto;
+            }
+
+            .faq-question {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo-icon">S</div>
+            <span class="logo-text">Stacsy</span>
+        </a>
+        <div class="header-right">
+            <a href="index.html" style="color: #a0a0a0; text-decoration: none; transition: color 0.3s ease;" onmouseover="this.style.color='#5b6fff'" onmouseout="this.style.color='#a0a0a0'">Voltar</a>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>Perguntas Frequentes</h1>
+            <p>Encontre respostas para as dúvidas mais comuns sobre nossos serviços</p>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-question">
+                    O que é Stacsy?
+                    <span class="faq-toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Stacsy é um marketplace de assinaturas premium compartilhadas. Conectamos usuários que desejam dividir o custo de serviços como streaming, software e ferramentas de produtividade, permitindo que você acesse esses serviços por uma fração do preço.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Como funciona o compartilhamento de assinaturas?
+                    <span class="faq-toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Nós gerenciamos o compartilhamento de contas de forma segura e legal, seguindo os termos de serviço de cada provedor. Você compra uma vaga em uma conta existente e recebe as credenciais de acesso ou um convite para o grupo familiar/plano, dependendo do serviço.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    As contas são seguras?
+                    <span class="faq-toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Sim. A segurança é nossa prioridade. Todas as contas são gerenciadas por nós ou por revendedores verificados, garantindo que suas informações pessoais e de pagamento permaneçam seguras. Em casos de planos familiares, o acesso é restrito ao seu perfil individual.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Qual é a garantia de que a assinatura não será cancelada?
+                    <span class="faq-toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Oferecemos uma garantia de serviço durante todo o período da sua assinatura. Se houver qualquer problema com o acesso ou cancelamento inesperado, nossa equipe de suporte irá resolver a situação imediatamente, seja fornecendo uma nova vaga ou emitindo um reembolso proporcional.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Quais métodos de pagamento são aceitos?
+                    <span class="faq-toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Aceitamos diversos métodos de pagamento, incluindo Pix, boleto bancário e os principais cartões de crédito. Todos os pagamentos são processados de forma segura através de plataformas de pagamento confiáveis.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Como entro em contato com o suporte?
+                    <span class="faq-toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Você pode entrar em contato com nossa equipe de suporte através da nossa página de <a href="contact.html">Contato</a> ou enviando um e-mail diretamente para suporte@stacsy.com. Nosso tempo de resposta é geralmente de até 24 horas úteis.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Posso compartilhar minha vaga com outras pessoas?
+                    <span class="faq-toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Não. Cada vaga é pessoal e intransferível. Compartilhar as credenciais com terceiros viola nossos termos de serviço e pode resultar na suspensão imediata da sua conta sem reembolso.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Qual é a política de reembolso?
+                    <span class="faq-toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Oferecemos uma política de reembolso proporcional caso o serviço se torne inacessível por nossa culpa e não consigamos fornecer uma alternativa em tempo hábil. Para solicitar um reembolso, entre em contato com nosso suporte. A análise da solicitação será feita em até 7 dias úteis.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Como faço para cancelar minha assinatura?
+                    <span class="faq-toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Você pode cancelar sua assinatura a qualquer momento através da sua conta ou entrando em contato com nosso suporte. O cancelamento será efetivo no final do período de faturamento atual. Reembolsos por períodos não utilizados estão sujeitos à nossa política de reembolso.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">S</div>
+                    <span class="footer-logo-text">Stacsy</span>
+                </div>
+                <p>Marketplace de assinaturas premium com os melhores preços do mercado. Acesso a serviços premium compartilhados por uma fração do preço.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="index.html">Produtos</a></li>
+                    <li><a href="#">Categorias</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Suporte</h3>
+                <ul>
+                    <li><a href="contact.html">Contato</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="termos.html">Termos de Serviço</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Redes Sociais</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-divider">
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    © 2025 Stacsy Marketplace. Todos os direitos reservados.
+                </div>
+                <div class="footer-social">
+                    <a href="#" title="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.04c-5.5 0-9.96 4.46-9.96 9.96 0 5.01 3.66 9.17 8.44 9.88v-6.98h-2.53v-2.9h2.53v-2.19c0-2.5 1.52-3.87 3.75-3.87 1.06 0 2.07.19 2.35.27v2.71h-1.61c-1.26 0-1.51.6-1.51 1.48v1.9h3.01l-.4 2.9h-2.61v6.98c4.78-.71 8.44-4.87 8.44-9.88 0-5.5-4.46-9.96-9.96-9.96z"/></svg>
+                    </a>
+                    <a href="#" title="Twitter">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 5.54c-.77.34-1.6.56-2.47.66.89-.53 1.57-1.37 1.89-2.37-.83.49-1.75.85-2.72 1.04-1.6-.7-3.46-.7-5.06 0-1.78.78-2.93 2.5-2.93 4.4v.46c-3.85-.19-7.27-2.04-9.56-4.85-.4.69-.63 1.5-.63 2.37 0 1.62.82 3.05 2.07 3.89-.76-.02-1.47-.23-2.09-.58v.06c0 2.2 1.56 4.03 3.63 4.44-.38.1-.78.15-1.19.15-.29 0-.57-.03-.84-.08.58 1.8 2.27 3.1 4.27 3.14-1.55 1.22-3.5 1.95-5.64 1.95-.37 0-.73-.02-1.09-.06 2.01 1.29 4.39 2.04 6.96 2.04 8.35 0 12.92-6.92 12.92-12.92 0-.19-.01-.38-.01-.57.89-.64 1.66-1.44 2.27-2.35z"/></svg>
+                    </a>
+                    <a href="#" title="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.057-1.645.069-4.849.069-3.204 0-3.584-.012-4.849-.069-3.259-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.322a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.classList.contains('active')) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    item.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

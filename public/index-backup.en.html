@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stacsy - Assinaturas Premium com Preços Incríveis</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #0a0a0a;
+      border-bottom: 1px solid #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #e0e0e0;
+    }
+
+    .logo-text {
+      background: linear-gradient(90deg, #ff6b6b 0%, #ff6b6b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, #00ff88, #00ccff);
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #0a0a0a;
+      font-size: 0.9rem;
+    }
+
+    .language-selector {
+      display: flex;
+      gap: 0.5rem;
+      border: 1px solid #2a2a3e;
+      border-radius: 6px;
+      padding: 0.25rem;
+    }
+
+    .lang-btn {
+      padding: 0.25rem 0.5rem;
+      text-decoration: none;
+      color: #e0e0e0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 4px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .lang-btn:hover {
+      background: #2a2a3e;
+    }
+
+    .lang-btn.active-lang {
+      background: #5b6fff;
+      color: white;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: #5b6fff;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(91, 111, 255, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid #00ccff;
+      color: #00ccff;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 204, 255, 0.1);
+    }
+
+    .btn-cart {
+      position: relative;
+      background: transparent;
+      border: 2px solid #5b6fff;
+      color: #5b6fff;
+      padding: 0.5rem 0.75rem;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ff6b6b;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: #0a0a0a;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero h1 .highlight-blue {
+      color: #5b6fff;
+    }
+
+    .hero h1 .highlight-orange {
+      color: #ff9966;
+    }
+
+    .hero h1 .highlight-white {
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #a0a0a0;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+
+    .search-section {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      background: #1a1a2e;
+      border: 2px solid #ff6b6b;
+      border-radius: 6px;
+      color: #e0e0e0;
+      font-size: 1rem;
+    }
+
+    .search-box input::placeholder {
+      color: #808080;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: #ff6b6b;
+      box-shadow: 0 0 10px rgba(255, 107, 107, 0.2);
+    }
+
+    .search-box button {
+      padding: 0.75rem 1.5rem;
+    }
+
+    .categories {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .category-btn {
+      padding: 0.5rem 1rem;
+      background: transparent;
+      border: 2px solid #2a2a3e;
+      color: #e0e0e0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .category-btn:hover,
+    .category-btn.active {
+      border-color: #5b6fff;
+      background: rgba(91, 111, 255, 0.1);
+    }
+
+    .category-btn.active {
+      background: #5b6fff;
+      color: white;
+      border-color: #5b6fff;
+    }
+
+    .products-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .products-count {
+      color: #a0a0a0;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .product-card {
+      background: #1a1a2e;
+      border: 1px solid #2a2a3e;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: #5b6fff;
+      box-shadow: 0 12px 24px rgba(91, 111, 255, 0.2);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #5b6fff;
+      position: relative;
+      border-bottom: 1px solid #2a2a3e;
+    }
+
+    .sold-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #00ff88;
+      color: #0a0a0a;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .product-content {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+
+    .product-description {
+      font-size: 0.85rem;
+      color: #a0a0a0;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .product-features {
+      font-size: 0.8rem;
+      color: #7a7a7a;
+      margin-bottom: 1rem;
+      list-style: none;
+    }
+
+    .product-features li {
+      padding: 0.25rem 0;
+    }
+
+    .product-features li:before {
+      content: "✓ ";
+      color: #00ff88;
+      margin-right: 0.5rem;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .product-price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #00ff88;
+    }
+
+    .product-price-label {
+      font-size: 0.75rem;
+      color: #a0a0a0;
+      display: block;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .product-actions button {
+      flex: 1;
+      padding: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-details {
+      background: transparent;
+      border: 2px solid #5b6fff;
+      color: #5b6fff;
+    }
+
+    .btn-details:hover {
+      background: rgba(91, 111, 255, 0.1);
+    }
+
+    .btn-buy {
+      background: #5b6fff;
+      color: white;
+    }
+
+    .btn-buy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(91, 111, 255, 0.3);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #1a1a2e;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      border: 1px solid #2a2a3e;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-header h2 {
+      font-size: 1.5rem;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: #e0e0e0;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .modal-body {
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-body p {
+      margin-bottom: 1rem;
+      color: #a0a0a0;
+    }
+
+    .modal-body ul {
+      list-style: none;
+      margin: 1rem 0;
+    }
+
+    .modal-body li {
+      padding: 0.5rem 0;
+      color: #a0a0a0;
+    }
+
+    .modal-body li:before {
+      content: "✓ ";
+      color: #00ff88;
+      margin-right: 0.5rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .modal-footer button {
+      flex: 1;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #a0a0a0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: #a0a0a0;
+    }
+
+    .empty-state h3 {
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+
+    footer {
+      background: #0a0a0a;
+      border-top: 1px solid #1a1a2e;
+      padding: 3rem 2rem;
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h3 {
+      color: #ffffff;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-section ul li a {
+      color: #a0a0a0;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section ul li a:hover {
+      color: #5b6fff;
+    }
+
+    .footer-section p {
+      color: #a0a0a0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo-icon {
+      background: linear-gradient(135deg, #00ff88, #00ccff);
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #0a0a0a;
+      font-size: 0.9rem;
+    }
+
+    .footer-logo-text {
+      color: #ff9966;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .footer-divider {
+      border-top: 1px solid #1a1a2e;
+      padding-top: 2rem;
+      margin-top: 2rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copyright {
+      color: #808080;
+      font-size: 0.85rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-social a {
+      color: #a0a0a0;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-size: 1.2rem;
+    }
+
+    .footer-social a:hover {
+      color: #5b6fff;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .pagination button {
+      padding: 0.5rem 0.75rem;
+      background: #1a1a2e;
+      border: 2px solid #2a2a3e;
+      color: #e0e0e0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      font-weight: 500;
+      min-width: 40px;
+    }
+
+    .pagination button:hover {
+      border-color: #5b6fff;
+      background: rgba(91, 111, 255, 0.1);
+    }
+
+    .pagination button.active {
+      background: #5b6fff;
+      color: white;
+      border-color: #5b6fff;
+    }
+
+    .pagination button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .pagination-info {
+      text-align: center;
+      color: #a0a0a0;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .categories {
+        justify-content: center;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+          .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .lang-btn {
+            padding: 0.3rem 0.6rem;
+            border: 2px solid #2a2a3e;
+            color: #e0e0e0;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: #5b6fff;
+            color: white;
+            border-color: #5b6fff;
+        }
+    </style>
+    <script src="lang-redirect.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    function App() {
+      const [products, setProducts] = useState([]);
+      const [filteredProducts, setFilteredProducts] = useState([]);
+      const [categories, setCategories] = useState([]);
+      const [selectedCategory, setSelectedCategory] = useState('Todos');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [cart, setCart] = useState({ items: [], total: 0 });
+      const [selectedProduct, setSelectedProduct] = useState(null);
+      const [loading, setLoading] = useState(true);
+      const [currentPage, setCurrentPage] = useState(1);
+      const productsPerPage = 6;
+
+      useEffect(() => {
+        const fetchData = async () => {
+          try {
+            const [productsRes, categoriesRes] = await Promise.all([
+              fetch('/api/products'),
+              fetch('/api/categories')
+            ]);
+            const productsData = await productsRes.json();
+            const categoriesData = await categoriesRes.json();
+            
+            setProducts(productsData);
+            setFilteredProducts(productsData);
+            setCategories(['Todos', ...categoriesData]);
+            setLoading(false);
+          } catch (err) {
+            console.error('Erro ao carregar dados:', err);
+            setLoading(false);
+          }
+        };
+        fetchData();
+      }, []);
+
+      useEffect(() => {
+        const fetchCart = async () => {
+          try {
+            const res = await fetch('/api/cart');
+            const data = await res.json();
+            setCart(data);
+          } catch (err) {
+            console.error('Erro ao carregar carrinho:', err);
+          }
+        };
+        fetchCart();
+      }, []);
+
+      useEffect(() => {
+        let filtered = products;
+
+        if (selectedCategory !== 'Todos') {
+          filtered = filtered.filter(p => p.category === selectedCategory);
+        }
+
+        if (searchQuery) {
+          const query = searchQuery.toLowerCase();
+          filtered = filtered.filter(p =>
+            p.name.toLowerCase().includes(query) ||
+            p.description.toLowerCase().includes(query)
+          );
+        }
+
+        setFilteredProducts(filtered);
+        setCurrentPage(1);
+      }, [selectedCategory, searchQuery, products]);
+
+      const handleSearch = (e) => {
+        setSearchQuery(e.target.value);
+      };
+
+      const handleAddToCart = async (productId) => {
+        try {
+          const res = await fetch('/api/cart/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId, quantity: 1 })
+          });
+          const data = await res.json();
+          setCart(data);
+        } catch (err) {
+          console.error('Erro ao adicionar ao carrinho:', err);
+        }
+      };
+
+      const getProductEmoji = (name) => {
+        const emojiMap = {
+          'Netflix': '🎬',
+          'Spotify': '🎵',
+          'ChatGPT': '🤖',
+          'Adobe': '🎨',
+          'Disney': '🏰',
+          'YouTube': '📺',
+          'Midjourney': '🎭',
+          'Microsoft': '📊',
+          'Kindle': '📚',
+          'Coursera': '🎓',
+          'Duolingo': '🦉',
+          'Audible': '🎧'
+        };
+        for (const [key, emoji] of Object.entries(emojiMap)) {
+          if (name.includes(key)) return emoji;
+        }
+        return '⭐';
+      };
+
+      const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+      const startIndex = (currentPage - 1) * productsPerPage;
+      const endIndex = startIndex + productsPerPage;
+      const paginatedProducts = filteredProducts.slice(startIndex, endIndex);
+
+      const handlePageChange = (page) => {
+        setCurrentPage(page);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      return (
+        <>
+          <header>
+            <div className="logo">
+              <div className="logo-icon">S</div>
+              <span className="logo-text">Stacsy</span>
+            </div>
+            <div className="header-right">
+              <button className="btn-primary">Entrar</button>
+              <button className="btn-cart">
+                🛒
+                {cart.items.length > 0 && <span className="cart-count">{cart.items.length}</span>}
+              </button>
+            </div>
+          </header>
+
+          <section className="hero">
+            <h1>
+              <span className="highlight-blue">Assinaturas</span> <span className="highlight-orange">Premium</span><br />
+              <span className="highlight-white">com Preços Incríveis</span>
+            </h1>
+            <p>Acesso a serviços premium compartilhados por uma fração do preço. Netflix, Spotify, ChatGPT e muito mais.</p>
+            <div className="hero-buttons">
+              <button className="btn-primary">Explorar Agora</button>
+              <button className="btn-secondary">Saiba Mais</button>
+            </div>
+          </section>
+
+          <section className="search-section">
+            <div className="search-box">
+              <input
+                type="text"
+                placeholder="Buscar por nome ou descrição..."
+                value={searchQuery}
+                onChange={handleSearch}
+              />
+              <button className="btn-primary">Buscar</button>
+            </div>
+
+            <div className="categories">
+              {categories.map(cat => (
+                <button
+                  key={cat}
+                  className={`category-btn ${selectedCategory === cat ? 'active' : ''}`}
+                  onClick={() => setSelectedCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="products-section">
+            <div className="products-count">
+              {filteredProducts.length} assinaturas encontradas
+            </div>
+
+            {loading ? (
+              <div className="loading">Carregando produtos...</div>
+            ) : filteredProducts.length === 0 ? (
+              <div className="empty-state">
+                <h3>Nenhum produto encontrado</h3>
+                <p>Tente ajustar seus filtros ou busca</p>
+              </div>
+            ) : (
+              <>
+                <div className="products-grid">
+                  {paginatedProducts.map(product => (
+                    <div key={product.id} className="product-card">
+                      <div className="product-image">
+                        {getProductEmoji(product.name)}
+                        <div className="sold-badge">{product.sold_count} vendidos</div>
+                      </div>
+                      <div className="product-content">
+                        <h3 className="product-name">{product.name}</h3>
+                        <p className="product-description">{product.description}</p>
+                        {product.features && (
+                          <ul className="product-features">
+                            {JSON.parse(product.features).slice(0, 2).map((feature, idx) => (
+                              <li key={idx}>{feature}</li>
+                            ))}
+                          </ul>
+                        )}
+                        <div className="product-footer">
+                          <div>
+                            <span className="product-price-label">por month</span>
+                            <div className="product-price">${product.price.toFixed(2)}</div>
+                          </div>
+                          <div className="product-actions">
+                            <button
+                              className="btn-details"
+                              onClick={() => setSelectedProduct(product)}
+                            >
+                              Ver Detalhes
+                            </button>
+                            <button
+                              className="btn-buy"
+                              onClick={() => handleAddToCart(product.id)}
+                            >
+                              Comprar
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {totalPages > 1 && (
+                  <div>
+                    <div className="pagination-info">
+                      Página {currentPage} de {totalPages}
+                    </div>
+                    <div className="pagination">
+                      <button
+                        onClick={() => handlePageChange(1)}
+                        disabled={currentPage === 1}
+                      >
+                        Primeira
+                      </button>
+                      <button
+                        onClick={() => handlePageChange(currentPage - 1)}
+                        disabled={currentPage === 1}
+                      >
+                        Anterior
+                      </button>
+
+                      {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                        <button
+                          key={page}
+                          onClick={() => handlePageChange(page)}
+                          className={currentPage === page ? 'active' : ''}
+                        >
+                          {page}
+                        </button>
+                      ))}
+
+                      <button
+                        onClick={() => handlePageChange(currentPage + 1)}
+                        disabled={currentPage === totalPages}
+                      >
+                        Próxima
+                      </button>
+                      <button
+                        onClick={() => handlePageChange(totalPages)}
+                        disabled={currentPage === totalPages}
+                      >
+                        Última
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+
+          {selectedProduct && (
+            <div className="modal active">
+              <div className="modal-content">
+                <div className="modal-header">
+                  <h2>{selectedProduct.name}</h2>
+                  <button className="modal-close" onClick={() => setSelectedProduct(null)}>×</button>
+                </div>
+                <div className="modal-body">
+                  <p><strong>Preço:</strong> ${selectedProduct.price.toFixed(2)}/mês</p>
+                  <p>{selectedProduct.description}</p>
+                  <p><strong>Recursos:</strong></p>
+                  <ul>
+                    {selectedProduct.features && JSON.parse(selectedProduct.features).map((feature, idx) => (
+                      <li key={idx}>{feature}</li>
+                    ))}
+                  </ul>
+                  <p><strong>Vendidos:</strong> {selectedProduct.sold_count}</p>
+                </div>
+                <div className="modal-footer">
+                  <button className="btn-secondary" onClick={() => setSelectedProduct(null)}>Fechar</button>
+                  <button className="btn-primary" onClick={() => {
+                    handleAddToCart(selectedProduct.id);
+                    setSelectedProduct(null);
+                  }}>Adicionar ao Carrinho</button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <footer>
+            <div className="footer-content">
+              <div className="footer-section">
+                <div className="footer-logo">
+                  <div className="footer-logo-icon">S</div>
+                  <span className="footer-logo-text">Stacsy</span>
+                </div>
+                <p>Marketplace de assinaturas premium com os melhores preços do mercado. Acesso a serviços premium compartilhados por uma fração do preço.</p>
+              </div>
+
+              <div className="footer-section">
+                <h3>Navegação</h3>
+                <ul>
+                  <li><a href="#">Início</a></li>
+                  <li><a href="#">Produtos</a></li>
+                  <li><a href="#">Categorias</a></li>
+                  <li><a href="#">Carrinho</a></li>
+                </ul>
+              </div>
+
+              <div className="footer-section">
+                <h3>Suporte</h3>
+                <ul>
+                  <li><a href="#">Contato</a></li>
+                  <li><a href="#">FAQ</a></li>
+                  <li><a href="#">Termos de Serviço</a></li>
+                  <li><a href="#">Política de Privacidade</a></li>
+                </ul>
+              </div>
+
+              <div className="footer-section">
+                <h3>Redes Sociais</h3>
+                <ul>
+                  <li><a href="#">Facebook</a></li>
+                  <li><a href="#">Twitter</a></li>
+                  <li><a href="#">Instagram</a></li>
+                  <li><a href="#">LinkedIn</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="footer-divider">
+              <div className="footer-bottom">
+                <div className="footer-copyright">
+                  © 2025 Stacsy Marketplace. Todos os direitos reservados.
+                </div>
+                <div className="footer-social">
+                  <a href="#" title="Facebook">f</a>
+                  <a href="#" title="Twitter">X</a>
+                  <a href="#" title="Instagram">📷</a>
+                  <a href="#" title="LinkedIn">in</a>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+<script>
+    function changeLanguage(lang) {
+        const currentPath = window.location.pathname;
+        let newPath;
+
+        if (lang === 'en') {
+            if (!currentPath.endsWith('.en.html)) {
+                newPath = currentPath.replace('.html, '.en.html);
+            } else {
+                return;
+            }
+        } else if (lang === 'pt') {
+            if (currentPath.endsWith('.en.html)) {
+                newPath = currentPath.replace('.en.html, '.html);
+            } else {
+                return;
+            }
+        }
+
+        if (newPath) {
+            window.location.href = newPath;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const currentPath = window.location.pathname;
+        const isEnglish = currentPath.endsWith('.en.html);
+
+        const langEn = document.getElementById('lang-en');
+        const langPt = document.getElementById('lang-pt');
+
+        if (langEn && langPt) {
+            if (isEnglish) {
+                langEn.classList.add('active-lang');
+                langPt.classList.remove('active-lang');
+            } else {
+                langPt.classList.add('active-lang');
+                langEn.classList.remove('active-lang');
+            }
+        }
+    });
+</script>
+</body>
+</html>

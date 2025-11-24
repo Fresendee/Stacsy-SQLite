@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administração - Stacsy</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #0a0a0a;
+      border-bottom: 1px solid #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #e0e0e0;
+      text-decoration: none;
+    }
+
+    .logo-text {
+      background: linear-gradient(90deg, #ff6b6b 0%, #ff6b6b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, #00ff88, #00ccff);
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #0a0a0a;
+      font-size: 0.9rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .logout-btn {
+      background: transparent;
+      border: 2px solid #ff6b6b;
+      color: #ff6b6b;
+      padding: 0.5rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 107, 107, 0.1);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #ffffff;
+    }
+
+    .products-list {
+      background: #1a1a1a;
+      border-radius: 12px;
+      border: 1px solid #2a2a2a;
+      overflow: hidden;
+    }
+
+    .product-item {
+      border-bottom: 1px solid #2a2a2a;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s ease;
+      cursor: pointer;
+    }
+
+    .product-item:hover {
+      background: #222222;
+    }
+
+    .product-item:last-child {
+      border-bottom: none;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-price {
+      color: #5b6fff;
+      font-weight: 600;
+    }
+
+    .product-category {
+      color: #808080;
+      font-size: 0.9rem;
+    }
+
+    .edit-btn {
+      background: linear-gradient(135deg, #5b6fff, #7b8fff);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .edit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(91, 111, 255, 0.3);
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1px solid #2a2a2a;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #2a2a2a;
+      padding-bottom: 1rem;
+    }
+
+    .modal-header h2 {
+      font-size: 1.5rem;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #808080;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .modal-close:hover {
+      color: #ffffff;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .form-group textarea,
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      background: #0f0f0f;
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      color: #e0e0e0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group textarea:focus,
+    .form-group input:focus {
+      outline: none;
+      border-color: #5b6fff;
+      box-shadow: 0 0 0 3px rgba(91, 111, 255, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .features-list {
+      background: #0f0f0f;
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      align-items: center;
+    }
+
+    .feature-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-item input {
+      flex: 1;
+      padding: 0.5rem;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 4px;
+      color: #e0e0e0;
+    }
+
+    .feature-item input:focus {
+      outline: none;
+      border-color: #5b6fff;
+    }
+
+    .remove-feature-btn {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+    }
+
+    .remove-feature-btn:hover {
+      background: #ff5555;
+    }
+
+    .add-feature-btn {
+      background: transparent;
+      border: 2px dashed #5b6fff;
+      color: #5b6fff;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      width: 100%;
+      margin-top: 0.75rem;
+      transition: all 0.3s ease;
+    }
+
+    .add-feature-btn:hover {
+      background: rgba(91, 111, 255, 0.1);
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #2a2a2a;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      flex: 1;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border: 1px solid #2a2a2a;
+      color: #b0b0b0;
+    }
+
+    .btn-cancel:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: #3a3a3a;
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+      color: white;
+    }
+
+    .btn-save:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(255, 107, 107, 0.3);
+    }
+
+    .btn-save:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .alert {
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid #00ff88;
+      color: #00ff88;
+    }
+
+    .alert-error {
+      background: rgba(255, 107, 107, 0.1);
+      border: 1px solid #ff6b6b;
+      color: #ff6b6b;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #808080;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      border: 4px solid #2a2a2a;
+      border-top: 4px solid #5b6fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .login-prompt {
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .login-prompt h2 {
+      margin-bottom: 1rem;
+    }
+
+    .login-prompt p {
+      color: #808080;
+      margin-bottom: 2rem;
+    }
+
+    .login-btn {
+      background: linear-gradient(135deg, #5b6fff, #7b8fff);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(91, 111, 255, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+      }
+
+      .product-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .edit-btn {
+        width: 100%;
+      }
+
+      .modal-content {
+        padding: 1.5rem;
+      }
+
+      .modal-footer {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+          .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .lang-btn {
+            padding: 0.3rem 0.6rem;
+            border: 2px solid #2a2a3e;
+            color: #e0e0e0;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: #5b6fff;
+            color: white;
+            border-color: #5b6fff;
+        }
+    </style>
+    <script src="lang-redirect.js"></script>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <div class="logo-icon">S</div>
+      <span class="logo-text">Stacsy</span>
+    </a>
+    <div class="header-actions">
+      <button class="logout-btn" id="logoutBtn">Sair</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1 class="page-title">Administração de Produtos</h1>
+    
+    <div id="loginPrompt" class="login-prompt" style="display: none;">
+      <h2>Acesso Restrito</h2>
+      <p>Você precisa estar logado para acessar a administração.</p>
+      <button class="login-btn" onclick="window.location.href = '/login.html'">Fazer Login</button>
+    </div>
+
+    <div id="adminPanel" style="display: none;">
+      <div id="alert" class="alert"></div>
+      <div id="productsList" class="products-list"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Edição -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Editar Produto</h2>
+        <button class="modal-close" onclick="closeEditModal()">×</button>
+      </div>
+
+      <form id="editForm" onsubmit="handleSaveProduct(event)">
+        <div class="form-group">
+          <label for="productName">Nome do Produto</label>
+          <input type="text" id="productName" readonly style="background: #0a0a0a; cursor: not-allowed;">
+        </div>
+
+        <div class="form-group">
+          <label for="productPrice">Preço (R$)</label>
+          <input type="number" id="productPrice" readonly style="background: #0a0a0a; cursor: not-allowed;" step="0.01">
+        </div>
+
+        <div class="form-group">
+          <label for="productCategory">Categoria</label>
+          <input type="text" id="productCategory" readonly style="background: #0a0a0a; cursor: not-allowed;">
+        </div>
+
+        <div class="form-group">
+          <label for="productDescription">Descrição Detalhada</label>
+          <textarea id="productDescription" placeholder="Digite a descrição completa do produto..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>O que está incluído</label>
+          <div class="features-list" id="featuresList"></div>
+          <button type="button" class="add-feature-btn" onclick="addFeatureInput()">+ Adicionar Recurso</button>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-cancel" onclick="closeEditModal()">Cancelar</button>
+          <button type="submit" class="btn btn-save" id="saveBtn">Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    let currentProductId = null;
+    let products = [];
+
+    // Verificar autenticação ao carregar a página
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/auth/me');
+        if (!res.ok) {
+          showLoginPrompt();
+          return false;
+        }
+        const data = await res.json();
+        showAdminPanel();
+        return true;
+      } catch (err) {
+        showLoginPrompt();
+        return false;
+      }
+    }
+
+    function showLoginPrompt() {
+      document.getElementById('loginPrompt').style.display = 'block';
+      document.getElementById('adminPanel').style.display = 'none';
+      document.getElementById('logoutBtn').style.display = 'none';
+    }
+
+    function showAdminPanel() {
+      document.getElementById('loginPrompt').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+      document.getElementById('logoutBtn').style.display = 'block';
+      loadProducts();
+    }
+
+    // Carregar lista de produtos
+    async function loadProducts() {
+      try {
+        const res = await fetch('/api/products');
+        products = await res.json();
+        renderProductsList();
+      } catch (err) {
+        console.error('Erro ao carregar produtos:', err);
+        showAlert('Erro ao carregar produtos', 'error');
+      }
+    }
+
+    // Renderizar lista de produtos
+    function renderProductsList() {
+      const list = document.getElementById('productsList');
+      list.innerHTML = products.map(product => `
+        <div class="product-item">
+          <div class="product-info">
+            <div class="product-name">${product.name}</div>
+            <div class="product-price">R$ ${product.price.toFixed(2)} / mês</div>
+            <div class="product-category">${product.category}</div>
+          </div>
+          <button class="edit-btn" onclick="openEditModal(${product.id})">Editar</button>
+        </div>
+      `).join('');
+    }
+
+    // Abrir modal de edição
+    function openEditModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      currentProductId = productId;
+      document.getElementById('productName').value = product.name;
+      document.getElementById('productPrice').value = product.price;
+      document.getElementById('productCategory').value = product.category;
+      document.getElementById('productDescription').value = product.description || '';
+
+      // Carregar features
+      const features = product.features ? JSON.parse(product.features) : [];
+      const featuresList = document.getElementById('featuresList');
+      featuresList.innerHTML = features.map((feature, idx) => `
+        <div class="feature-item">
+          <input type="text" value="${feature}" onchange="updateFeatureInput(${idx}, this.value)">
+          <button type="button" class="remove-feature-btn" onclick="removeFeatureInput(${idx})">Remover</button>
+        </div>
+      `).join('');
+
+      document.getElementById('editModal').classList.add('active');
+    }
+
+    // Fechar modal de edição
+    function closeEditModal() {
+      document.getElementById('editModal').classList.remove('active');
+      currentProductId = null;
+    }
+
+    // Adicionar novo campo de recurso
+    function addFeatureInput() {
+      const featuresList = document.getElementById('featuresList');
+      const newIndex = featuresList.children.length;
+      const newFeature = document.createElement('div');
+      newFeature.className = 'feature-item';
+      newFeature.innerHTML = `
+        <input type="text" placeholder="Digite um novo recurso...">
+        <button type="button" class="remove-feature-btn" onclick="this.parentElement.remove()">Remover</button>
+      `;
+      featuresList.appendChild(newFeature);
+    }
+
+    // Remover campo de recurso
+    function removeFeatureInput(index) {
+      const featuresList = document.getElementById('featuresList');
+      if (featuresList.children.length > 0) {
+        featuresList.children[index].remove();
+      }
+    }
+
+    // Atualizar valor do recurso
+    function updateFeatureInput(index, value) {
+      // Função auxiliar para manter controle dos valores
+    }
+
+    // Salvar produto
+    async function handleSaveProduct(event) {
+      event.preventDefault();
+
+      const description = document.getElementById('productDescription').value;
+      const featureInputs = document.querySelectorAll('.feature-item input');
+      const features = Array.from(featureInputs).map(input => input.value).filter(v => v.trim());
+
+      if (!description.trim()) {
+        showAlert('Por favor, preencha a descrição', 'error');
+        return;
+      }
+
+      if (features.length === 0) {
+        showAlert('Por favor, adicione pelo menos um recurso', 'error');
+        return;
+      }
+
+      const saveBtn = document.getElementById('saveBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Salvando...';
+
+      try {
+        const res = await fetch(`/api/products/${currentProductId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ description, features })
+        });
+
+        if (!res.ok) {
+          const error = await res.json();
+          throw new Error(error.error || 'Erro ao salvar produto');
+        }
+
+        showAlert('Produto atualizado com sucesso!', 'success');
+        closeEditModal();
+        loadProducts();
+      } catch (err) {
+        console.error('Erro ao salvar produto:', err);
+        showAlert(err.message || 'Erro ao salvar produto', 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Salvar Alterações';
+      }
+    }
+
+    // Mostrar alertas
+    function showAlert(message, type) {
+      const alert = document.getElementById('alert');
+      alert.textContent = message;
+      alert.className = `alert show alert-${type}`;
+      setTimeout(() => alert.classList.remove('show'), 5000);
+    }
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+        window.location.href = '/';
+      } catch (err) {
+        console.error('Erro ao fazer logout:', err);
+      }
+    });
+
+    // Fechar modal ao clicar fora
+    document.getElementById('editModal').addEventListener('click', (e) => {
+      if (e.target.id === 'editModal') {
+        closeEditModal();
+      }
+    });
+
+    // Inicializar
+    checkAuth();
+  </script>
+<script>
+    function changeLanguage(lang) {
+        const currentPath = window.location.pathname;
+        let newPath;
+
+        if (lang === 'en') {
+            if (!currentPath.endsWith('.en.html)) {
+                newPath = currentPath.replace('.html, '.en.html);
+            } else {
+                return;
+            }
+        } else if (lang === 'pt') {
+            if (currentPath.endsWith('.en.html)) {
+                newPath = currentPath.replace('.en.html, '.html);
+            } else {
+                return;
+            }
+        }
+
+        if (newPath) {
+            window.location.href = newPath;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const currentPath = window.location.pathname;
+        const isEnglish = currentPath.endsWith('.en.html);
+
+        const langEn = document.getElementById('lang-en');
+        const langPt = document.getElementById('lang-pt');
+
+        if (langEn && langPt) {
+            if (isEnglish) {
+                langEn.classList.add('active-lang');
+                langPt.classList.remove('active-lang');
+            } else {
+                langPt.classList.add('active-lang');
+                langEn.classList.remove('active-lang');
+            }
+        }
+    });
+</script>
+</body>
+</html>

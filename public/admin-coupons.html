@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Cupons - Stacsy Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card {
+            border: none;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+        .stat-card h3 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0;
+        }
+        .stat-card p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        .badge-active {
+            background-color: #28a745;
+        }
+        .badge-expired {
+            background-color: #dc3545;
+        }
+        .badge-inactive {
+            background-color: #6c757d;
+        }
+        .badge-exhausted {
+            background-color: #ffc107;
+            color: #000;
+        }
+        .table-responsive {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .btn-action {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .loading {
+            text-align: center;
+            padding: 2rem;
+        }
+        .form-label {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/admin.html">
+                <i class="bi bi-gear-fill"></i> Stacsy Admin
+            </a>
+            <span class="navbar-text text-white me-3">
+                Gerenciar Cupons
+            </span>
+            <div class="d-flex">
+                <a class="btn btn-outline-light me-2" href="/admin.html">
+                    <i class="bi bi-arrow-left"></i> Voltar
+                </a>
+                <button class="btn btn-danger" onclick="logout()">
+                    <i class="bi bi-box-arrow-right"></i> Sair
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid py-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">
+                    <i class="fas fa-ticket-alt me-2 text-primary"></i> Painel de Cupons
+                </h1>
+            </div>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="row mb-4">
+            <!-- Total de Cupons -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-card bg-primary">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-uppercase mb-0">Total de Cupons</p>
+                            <h3 id="totalCoupons">0</h3>
+                        </div>
+                        <i class="fas fa-ticket-alt fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cupons Ativos -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-card" style="background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-uppercase mb-0">Cupons Ativos</p>
+                            <h3 id="activeCoupons">0</h3>
+                        </div>
+                        <i class="fas fa-check-circle fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Total de Usos -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-card" style="background: linear-gradient(135deg, #ffc107 0%, #d39e00 100%);">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-uppercase mb-0">Total de Usos</p>
+                            <h3 id="totalUsage">0</h3>
+                        </div>
+                        <i class="fas fa-chart-line fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cupons Esgotados -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-card" style="background: linear-gradient(135deg, #dc3545 0%, #b02a37 100%);">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-uppercase mb-0">Cupons Esgotados</p>
+                            <h3 id="exhaustedCoupons">0</h3>
+                        </div>
+                        <i class="fas fa-exclamation-triangle fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista de Cupons -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-list-ul me-2"></i> Lista de Cupons
+                </h5>
+                <button onclick="showCreateModal()" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Criar Novo Cupom
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">Código</th>
+                                <th scope="col">Descrição</th>
+                                <th scope="col">Desconto</th>
+                                <th scope="col">Uso</th>
+                                <th scope="col">Validade</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="couponsTableBody">
+                            <tr>
+                                <td colspan="7" class="text-center py-5">
+                                    <i class="fas fa-spinner fa-spin me-2"></i> Carregando cupons...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Criar/Editar Cupom -->
+    <div class="modal fade" id="couponModal" tabindex="-1" aria-labelledby="couponModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="couponModalLabel">
+                        <i class="fas fa-plus-circle me-2"></i> Criar Novo Cupom
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="couponForm">
+                    <div class="modal-body">
+                        <input type="hidden" id="couponId">
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="code" class="form-label">Código do Cupom *</label>
+                                <input type="text" class="form-control" id="code" required placeholder="Ex: DESCONTO10">
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="discountType" class="form-label">Tipo de Desconto *</label>
+                                <select id="discountType" required class="form-select">
+                                    <option value="percentage">Porcentagem (%)</option>
+                                    <option value="fixed">Valor Fixo (R$)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Descrição</label>
+                            <textarea id="description" rows="2" class="form-control" placeholder="Descrição do cupom"></textarea>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="discountValue" class="form-label">Valor do Desconto *</label>
+                                <input type="number" id="discountValue" required step="0.01" min="0" class="form-control" placeholder="Ex: 10">
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="minPurchaseAmount" class="form-label">Valor Mínimo de Compra (R$)</label>
+                                <input type="number" id="minPurchaseAmount" step="0.01" min="0" value="0" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="maxDiscountAmount" class="form-label">Desconto Máximo (R$)</label>
+                                <input type="number" id="maxDiscountAmount" step="0.01" min="0" class="form-control" placeholder="Deixe vazio para ilimitado">
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="usageLimit" class="form-label">Limite de Uso</label>
+                                <input type="number" id="usageLimit" min="1" class="form-control" placeholder="Deixe vazio para ilimitado">
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="validFrom" class="form-label">Válido De</label>
+                                <input type="datetime-local" id="validFrom" class="form-control">
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="validUntil" class="form-label">Válido Até</label>
+                                <input type="datetime-local" id="validUntil" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="isActive" checked>
+                            <label class="form-check-label" for="isActive">Cupom Ativo</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-2"></i>Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Salvar Cupom
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let coupons = [];
+        let editingCouponId = null;
+        let couponModal;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            couponModal = new bootstrap.Modal(document.getElementById('couponModal'));
+            init();
+        });
+
+        async function init() {
+            const isAuth = await checkAuth();
+            if (isAuth) {
+                await loadStats();
+                await loadCoupons();
+            }
+        }
+
+        // Verificar autenticação
+        async function checkAuth() {
+            try {
+                const response = await fetch("/api/auth/me", {
+                    credentials: "include"
+                });
+                
+                if (!response.ok) {
+                    window.location.href = "/login.html";
+                    return false;
+                }
+                
+                const data = await response.json();
+                if (!data.user.is_admin) {
+                    alert("Acesso negado. Apenas administradores podem acessar esta página.");
+                    window.location.href = "/";
+                    return false;
+                }
+                
+                return true;
+            } catch (err) {
+                console.error("Erro ao verificar autenticação:", err);
+                window.location.href = "/login.html";
+                return false;
+            }
+        }
+
+        // Carregar estatísticas
+        async function loadStats() {
+            try {
+                const response = await fetch("/api/coupons-stats", {
+                    credentials: "include"
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const stats = data.stats;
+                    
+                    document.getElementById("totalCoupons").textContent = stats.total_coupons || 0;
+                    document.getElementById("activeCoupons").textContent = stats.active_coupons || 0;
+                    document.getElementById("totalUsage").textContent = stats.total_usage || 0;
+                    document.getElementById("exhaustedCoupons").textContent = stats.exhausted_coupons || 0;
+                }
+            } catch (err) {
+                console.error("Erro ao carregar estatísticas:", err);
+            }
+        }
+
+        // Carregar cupons
+        async function loadCoupons() {
+            try {
+                const response = await fetch("/api/coupons", {
+                    credentials: "include"
+                });
+                
+                if (!response.ok) throw new Error("Erro ao carregar cupons");
+                
+                const data = await response.json();
+                coupons = data.coupons;
+                
+                renderCoupons();
+            } catch (err) {
+                console.error("Erro ao carregar cupons:", err);
+                document.getElementById("couponsTableBody").innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i> Erro ao carregar cupons: ${err.message}
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        // Renderizar cupons
+        function renderCoupons() {
+            const tbody = document.getElementById("couponsTableBody");
+            
+            if (coupons.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="fas fa-inbox fa-2x mb-3"></i>
+                            <p>Nenhum cupom cadastrado</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = coupons.map(coupon => {
+                const discount = coupon.discount_type === "percentage" 
+                    ? `<span class="text-success">${coupon.discount_value}%</span>` 
+                    : `<span class="text-primary">R$ ${coupon.discount_value.toFixed(2)}</span>`;
+                
+                const usage = coupon.usage_limit 
+                    ? `${coupon.usage_count}/${coupon.usage_limit}` 
+                    : coupon.usage_count;
+                
+                const validUntil = coupon.valid_until 
+                    ? new Date(coupon.valid_until).toLocaleDateString("pt-BR") 
+                    : "Sem limite";
+                
+                const isExpired = coupon.valid_until && new Date(coupon.valid_until) < new Date();
+                const isExhausted = coupon.usage_limit && coupon.usage_count >= coupon.usage_limit;
+                
+                let statusBadge;
+                if (!coupon.is_active) {
+                    statusBadge = "<span class=\"badge badge-inactive\">Inativo</span>";
+                } else if (isExpired) {
+                    statusBadge = "<span class=\"badge badge-expired\">Expirado</span>";
+                } else if (isExhausted) {
+                    statusBadge = "<span class=\"badge badge-exhausted\">Esgotado</span>";
+                } else {
+                    statusBadge = "<span class=\"badge badge-active\">Ativo</span>";
+                }
+                
+                return `
+                    <tr>
+                        <td><span class="fw-bold text-primary">${coupon.code}</span></td>
+                        <td>${coupon.description || "-"}</td>
+                        <td>${discount}</td>
+                        <td>${usage}</td>
+                        <td>${validUntil}</td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <div class="btn-group btn-group-sm" role="group">
+                                <button onclick="editCoupon(${coupon.id})" class="btn btn-info btn-action" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button onclick="viewUsage(${coupon.id})" class="btn btn-warning btn-action" title="Ver Uso">
+                                    <i class="fas fa-chart-bar"></i>
+                                </button>
+                                <button onclick="deleteCoupon(${coupon.id})" class="btn btn-danger btn-action" title="Deletar">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        // Mostrar modal de criação
+        function showCreateModal() {
+            editingCouponId = null;
+            document.getElementById("couponModalLabel").innerHTML = '<i class="fas fa-plus-circle me-2"></i> Criar Novo Cupom';
+            document.getElementById("couponForm").reset();
+            document.getElementById("isActive").checked = true;
+            document.getElementById("code").disabled = false;
+            couponModal.show();
+        }
+
+        // Editar cupom
+        function editCoupon(id) {
+            const coupon = coupons.find(c => c.id === id);
+            if (!coupon) return;
+            
+            editingCouponId = id;
+            document.getElementById("couponModalLabel").innerHTML = '<i class="fas fa-edit me-2"></i> Editar Cupom';
+            document.getElementById("code").value = coupon.code;
+            document.getElementById("description").value = coupon.description || "";
+            document.getElementById("discountType").value = coupon.discount_type;
+            document.getElementById("discountValue").value = coupon.discount_value;
+            document.getElementById("minPurchaseAmount").value = coupon.min_purchase_amount || 0;
+            document.getElementById("maxDiscountAmount").value = coupon.max_discount_amount || "";
+            document.getElementById("usageLimit").value = coupon.usage_limit || "";
+            
+            if (coupon.valid_from) {
+                document.getElementById("validFrom").value = formatDateTimeLocal(coupon.valid_from);
+            } else {
+                document.getElementById("validFrom").value = "";
+            }
+            if (coupon.valid_until) {
+                document.getElementById("validUntil").value = formatDateTimeLocal(coupon.valid_until);
+            } else {
+                document.getElementById("validUntil").value = "";
+            }
+            
+            document.getElementById("isActive").checked = coupon.is_active === 1;
+            
+            // Desabilitar edição do código
+            document.getElementById("code").disabled = true;
+            couponModal.show();
+        }
+
+        // Formatar data para datetime-local
+        function formatDateTimeLocal(dateString) {
+            const date = new Date(dateString);
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+            const hours = String(date.getHours()).padStart(2, "0");
+            const minutes = String(date.getMinutes()).padStart(2, "0");
+            return `${year}-${month}-${day}T${hours}:${minutes}`;
+        }
+
+        // Salvar cupom
+        document.getElementById("couponForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            
+            const couponData = {
+                code: document.getElementById("code").value.toUpperCase(),
+                description: document.getElementById("description").value,
+                discountType: document.getElementById("discountType").value,
+                discountValue: parseFloat(document.getElementById("discountValue").value),
+                minPurchaseAmount: parseFloat(document.getElementById("minPurchaseAmount").value) || 0,
+                maxDiscountAmount: document.getElementById("maxDiscountAmount").value ? parseFloat(document.getElementById("maxDiscountAmount").value) : null,
+                usageLimit: document.getElementById("usageLimit").value ? parseInt(document.getElementById("usageLimit").value) : null,
+                validFrom: document.getElementById("validFrom").value || null,
+                validUntil: document.getElementById("validUntil").value || null,
+                isActive: document.getElementById("isActive").checked ? 1 : 0
+            };
+            
+            try {
+                const url = editingCouponId ? `/api/coupons/${editingCouponId}` : "/api/coupons";
+                const method = editingCouponId ? "PUT" : "POST";
+                
+                const response = await fetch(url, {
+                    method,
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify(couponData)
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error);
+                }
+                
+                alert(editingCouponId ? "Cupom atualizado com sucesso!" : "Cupom criado com sucesso!");
+                couponModal.hide();
+                await loadCoupons();
+                await loadStats();
+            } catch (err) {
+                alert("Erro: " + err.message);
+            }
+        });
+
+        // Deletar cupom
+        async function deleteCoupon(id) {
+            if (!confirm("Tem certeza que deseja deletar este cupom?")) return;
+            
+            try {
+                const response = await fetch(`/api/coupons/${id}`, {
+                    method: "DELETE",
+                    credentials: "include"
+                });
+                
+                if (!response.ok) throw new Error("Erro ao deletar cupom");
+                
+                alert("Cupom deletado com sucesso!");
+                await loadCoupons();
+                await loadStats();
+            } catch (err) {
+                alert("Erro: " + err.message);
+            }
+        }
+
+        // Ver histórico de uso
+        async function viewUsage(id) {
+            try {
+                const response = await fetch(`/api/coupons/${id}/usage`, {
+                    credentials: "include"
+                });
+                
+                if (!response.ok) throw new Error("Erro ao carregar histórico");
+                
+                const data = await response.json();
+                const usage = data.usage;
+                
+                if (usage.length === 0) {
+                    alert("Este cupom ainda não foi utilizado.");
+                    return;
+                }
+                
+                const usageText = usage.map(u => 
+                    `Pedido #${u.order_id} - ${u.user_email || "N/A"} - Desconto: R$ ${u.discount_amount.toFixed(2)} - Data: ${new Date(u.created_at).toLocaleString("pt-BR")}`
+                ).join("\n");
+                
+                alert(`Histórico de Uso:\n\n${usageText}`);
+            } catch (err) {
+                alert("Erro: " + err.message);
+            }
+        }
+
+        // Logout
+        async function logout() {
+            try {
+                await fetch("/api/auth/logout", {
+                    method: "POST",
+                    credentials: "include"
+                });
+                window.location.href = "/login.html";
+            } catch (err) {
+                console.error("Erro ao fazer logout:", err);
+            }
+        }
+    </script>
+</body>
+</html>

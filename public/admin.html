@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administração - Stacsy</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #0a0a0a;
+      border-bottom: 1px solid #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #e0e0e0;
+      text-decoration: none;
+    }
+
+    .logo-text {
+      background: linear-gradient(90deg, #ff6b6b 0%, #ff6b6b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, #00ff88, #00ccff);
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #0a0a0a;
+      font-size: 0.9rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .logout-btn {
+      background: transparent;
+      border: 2px solid #ff6b6b;
+      color: #ff6b6b;
+      padding: 0.5rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 107, 107, 0.1);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #ffffff;
+    }
+
+    .products-list {
+      background: #1a1a1a;
+      border-radius: 12px;
+      border: 1px solid #2a2a2a;
+      overflow: hidden;
+    }
+
+    .product-item {
+      border-bottom: 1px solid #2a2a2a;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s ease;
+      cursor: pointer;
+    }
+
+    .product-item:hover {
+      background: #222222;
+    }
+
+    .product-item:last-child {
+      border-bottom: none;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-price {
+      color: #5b6fff;
+      font-weight: 600;
+    }
+
+    .product-category {
+      color: #808080;
+      font-size: 0.9rem;
+    }
+
+    .edit-btn {
+      background: linear-gradient(135deg, #5b6fff, #7b8fff);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .edit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(91, 111, 255, 0.3);
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1px solid #2a2a2a;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #2a2a2a;
+      padding-bottom: 1rem;
+    }
+
+    .modal-header h2 {
+      font-size: 1.5rem;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #808080;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .modal-close:hover {
+      color: #ffffff;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .form-group textarea,
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      background: #0f0f0f;
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      color: #e0e0e0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group textarea:focus,
+    .form-group input:focus {
+      outline: none;
+      border-color: #5b6fff;
+      box-shadow: 0 0 0 3px rgba(91, 111, 255, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .features-list {
+      background: #0f0f0f;
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      align-items: center;
+    }
+
+    .feature-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-item input {
+      flex: 1;
+      padding: 0.5rem;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 4px;
+      color: #e0e0e0;
+    }
+
+    .feature-item input:focus {
+      outline: none;
+      border-color: #5b6fff;
+    }
+
+    .remove-feature-btn {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+    }
+
+    .remove-feature-btn:hover {
+      background: #ff5555;
+    }
+
+    .add-feature-btn {
+      background: transparent;
+      border: 2px dashed #5b6fff;
+      color: #5b6fff;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      width: 100%;
+      margin-top: 0.75rem;
+      transition: all 0.3s ease;
+    }
+
+    .add-feature-btn:hover {
+      background: rgba(91, 111, 255, 0.1);
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #2a2a2a;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      flex: 1;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border: 1px solid #2a2a2a;
+      color: #b0b0b0;
+    }
+
+    .btn-cancel:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: #3a3a3a;
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+      color: white;
+    }
+
+    .btn-save:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(255, 107, 107, 0.3);
+    }
+
+    .btn-save:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .alert {
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid #00ff88;
+      color: #00ff88;
+    }
+
+    .alert-error {
+      background: rgba(255, 107, 107, 0.1);
+      border: 1px solid #ff6b6b;
+      color: #ff6b6b;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #808080;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      border: 4px solid #2a2a2a;
+      border-top: 4px solid #5b6fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .login-prompt {
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .login-prompt h2 {
+      margin-bottom: 1rem;
+    }
+
+    .login-prompt p {
+      color: #808080;
+      margin-bottom: 2rem;
+    }
+
+    .login-btn {
+      background: linear-gradient(135deg, #5b6fff, #7b8fff);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(91, 111, 255, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+      }
+
+      .product-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .edit-btn {
+        width: 100%;
+      }
+
+      .modal-content {
+        padding: 1.5rem;
+      }
+
+      .modal-footer {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+          .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .lang-btn {
+            padding: 0.3rem 0.6rem;
+            border: 2px solid #2a2a3e;
+            color: #e0e0e0;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: #5b6fff;
+            color: white;
+            border-color: #5b6fff;
+        }
+    </style>
+    <script src="lang-redirect.js"></script>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <div class="logo-icon">S</div>
+      <span class="logo-text">Stacsy</span>
+    </a>
+    <div class="header-actions">
+      <button class="logout-btn" id="logoutBtn">Sair</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1 class="page-title">Painel de Administração</h1>
+    
+    <div id="loginPrompt" class="login-prompt" style="display: none;">
+      <h2>Acesso Restrito</h2>
+      <p>Você precisa estar logado como administrador para acessar o painel.</p>
+      <button class="login-btn" onclick="window.location.href = '/login.html'">Fazer Login</button>
+    </div>
+
+    <div id="adminPanel" style="display: none;">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Card de Gerenciamento de Produtos -->
+            <a href="admin-products.html" class="block p-6 bg-[#1a1a1a] rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:scale-[1.02] border border-[#2a2a2a]">
+                <div class="text-3xl text-[#ff6b6b] mb-3"><i class="fas fa-box-open"></i></div>
+                <h2 class="text-xl font-semibold text-white mb-2">Gerenciar Produtos</h2>
+                <p class="text-gray-400">Edite o título, preço, descrição e imagens dos produtos.</p>
+            </a>
+
+            <!-- Card de Gerenciamento de Cupons -->
+            <a href="admin-coupons.html" class="block p-6 bg-[#1a1a1a] rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:scale-[1.02] border border-[#2a2a2a]">
+                <div class="text-3xl text-[#00ff88] mb-3"><i class="fas fa-tags"></i></div>
+                <h2 class="text-xl font-semibold text-white mb-2">Gerenciar Cupons</h2>
+                <p class="text-gray-400">Crie, edite e visualize o uso dos cupons de desconto.</p>
+            </a>
+
+            <!-- Card de Gerenciamento de Assinaturas -->
+            <a href="admin-subscriptions.html" class="block p-6 bg-[#1a1a1a] rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:scale-[1.02] border border-[#2a2a2a]">
+                <div class="text-3xl text-[#5b6fff] mb-3"><i class="fas fa-receipt"></i></div>
+                <h2 class="text-xl font-semibold text-white mb-2">Gerenciar Assinaturas</h2>
+                <p class="text-gray-400">Visualize e gerencie as assinaturas ativas e o histórico.</p>
+            </a>
+        </div>
+    </div>
+  </div>
+
+
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+
+    // Verificar autenticação ao carregar a página
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/auth/me');
+        if (!res.ok) {
+          showLoginPrompt();
+          return false;
+        }
+        const data = await res.json();
+        if (!data.user.is_admin) {
+            showAlert('Acesso negado. Você não é um administrador.', 'error');
+            showLoginPrompt();
+            return false;
+        }
+        showAdminPanel();
+        return true;
+      } catch (err) {
+        showLoginPrompt();
+        return false;
+      }
+    }
+
+    function showLoginPrompt() {
+      document.getElementById('loginPrompt').style.display = 'block';
+      document.getElementById('adminPanel').style.display = 'none';
+      document.getElementById('logoutBtn').style.display = 'none';
+    }
+
+    function showAdminPanel() {
+      document.getElementById('loginPrompt').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+      document.getElementById('logoutBtn').style.display = 'block';
+    }
+
+    // Mostrar alertas
+    function showAlert(message, type) {
+      const alert = document.getElementById('alert');
+      alert.textContent = message;
+      alert.className = `alert show alert-${type}`;
+      setTimeout(() => alert.classList.remove('show'), 5000);
+    }
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+        window.location.href = '/';
+      } catch (err) {
+        console.error('Erro ao fazer logout:', err);
+      }
+    });
+
+    // Inicializar
+    checkAuth();
+  </script>
+<script>
+    function changeLanguage(lang) {
+        const currentPath = window.location.pathname;
+        let newPath;
+
+        if (lang === 'en') {
+            if (!currentPath.endsWith('.en.html)) {
+                newPath = currentPath.replace('.html, '.en.html);
+            } else {
+                return;
+            }
+        } else if (lang === 'pt') {
+            if (currentPath.endsWith('.en.html)) {
+                newPath = currentPath.replace('.en.html, '.html);
+            } else {
+                return;
+            }
+        }
+
+        if (newPath) {
+            window.location.href = newPath;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const currentPath = window.location.pathname;
+        const isEnglish = currentPath.endsWith('.en.html);
+
+        const langEn = document.getElementById('lang-en');
+        const langPt = document.getElementById('lang-pt');
+
+        if (langEn && langPt) {
+            if (isEnglish) {
+                langEn.classList.add('active-lang');
+                langPt.classList.remove('active-lang');
+            } else {
+                langPt.classList.add('active-lang');
+                langEn.classList.remove('active-lang');
+            }
+        }
+    });
+</script>
+</body>
+</html>

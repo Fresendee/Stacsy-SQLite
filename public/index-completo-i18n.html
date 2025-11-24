@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stacsy - Assinaturas Premium com Preços Incríveis</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #0a0a0a;
+      border-bottom: 1px solid #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #e0e0e0;
+    }
+
+    .logo-text {
+      background: linear-gradient(90deg, #ff6b6b 0%, #ff6b6b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, #00ff88, #00ccff);
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #0a0a0a;
+      font-size: 0.9rem;
+    }
+
+    .language-selector {
+      display: flex;
+      gap: 0.5rem;
+      border: 1px solid #2a2a3e;
+      border-radius: 6px;
+      padding: 0.25rem;
+    }
+
+    .lang-btn {
+      padding: 0.25rem 0.5rem;
+      text-decoration: none;
+      color: #e0e0e0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 4px;
+      transition: background 0.3s ease, color 0.3s ease;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .lang-btn:hover {
+      background: #2a2a3e;
+    }
+
+    .lang-btn.active-lang {
+      background: #5b6fff;
+      color: white;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .language-selector {
+      display: flex;
+      gap: 0.5rem;
+      border: 1px solid #2a2a3e;
+      border-radius: 6px;
+      padding: 0.25rem;
+    }
+
+    .lang-btn {
+      padding: 0.25rem 0.5rem;
+      text-decoration: none;
+      color: #e0e0e0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 4px;
+      transition: background 0.3s ease, color 0.3s ease;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .lang-btn:hover {
+      background: #2a2a3e;
+    }
+
+    .lang-btn.active-lang {
+      background: #5b6fff;
+      color: white;
+    }
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00ff88 0%, #00ccff 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(0, 204, 255, 0.4);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+      transition: left 0.3s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 0;
+    }
+
+    .btn-primary span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 204, 255, 0.5);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff9966 100%);
+      border: none;
+      color: white;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+    }
+
+    .btn-secondary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+      transition: left 0.3s ease;
+    }
+
+    .btn-secondary:hover::before {
+      left: 0;
+    }
+
+    .btn-secondary span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+    }
+
+    .btn-cart {
+      position: relative;
+      background: transparent;
+      border: 2px solid #00ccff;
+      color: #00ccff;
+      padding: 0.5rem 0.75rem;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-cart:hover {
+      background: rgba(0, 204, 255, 0.1);
+      border-color: #00ff88;
+      color: #00ff88;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      background: #ff6b6b;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: #0a0a0a;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero h1 .highlight-blue {
+      color: #5b6fff;
+    }
+
+    .hero h1 .highlight-orange {
+      color: #ff9966;
+    }
+
+    .hero h1 .highlight-white {
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #a0a0a0;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .search-section {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      background: #1a1a2e;
+      border: 2px solid #ff6b6b;
+      border-radius: 6px;
+      color: #e0e0e0;
+      font-size: 1rem;
+    }
+
+    .search-box input::placeholder {
+      color: #808080;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: #ff6b6b;
+      box-shadow: 0 0 10px rgba(255, 107, 107, 0.2);
+    }
+
+    .categories {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .category-btn {
+      padding: 0.5rem 1rem;
+      background: transparent;
+      border: 2px solid #2a2a3e;
+      color: #e0e0e0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .category-btn:hover,
+    .category-btn.active {
+      border-color: #5b6fff;
+      background: rgba(91, 111, 255, 0.1);
+    }
+
+    .category-btn.active {
+      background: #5b6fff;
+      color: white;
+      border-color: #5b6fff;
+    }
+
+    .products-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .products-count {
+      color: #a0a0a0;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .product-card {
+      background: #1a1a2e;
+      border: 1px solid #2a2a3e;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: #5b6fff;
+      box-shadow: 0 12px 24px rgba(91, 111, 255, 0.2);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #5b6fff;
+      position: relative;
+      border-bottom: 1px solid #2a2a3e;
+    }
+
+    .product-image .product-icon {
+      /* Estilo para o container da logo, se necessário */
+      width: 80px; 
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-image .product-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 5px; /* Adiciona um pequeno padding para não encostar na borda */
+    }
+
+    .sold-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #00ff88;
+      color: #0a0a0a;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .product-content {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+
+    .product-description {
+      font-size: 0.85rem;
+      color: #a0a0a0;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .product-features {
+      font-size: 0.8rem;
+      color: #7a7a7a;
+      margin-bottom: 1rem;
+      list-style: none;
+    }
+
+    .product-features li {
+      padding: 0.25rem 0;
+    }
+
+    .product-features li:before {
+      content: "✓ ";
+      color: #00ff88;
+      margin-right: 0.5rem;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .product-price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #00ff88;
+    }
+
+    .product-price-label {
+      font-size: 0.75rem;
+      color: #a0a0a0;
+      display: block;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .product-actions button {
+      flex: 1;
+      padding: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-buy {
+      background: #5b6fff;
+      color: white;
+    }
+
+    .btn-buy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(91, 111, 255, 0.3);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #1a1a2e;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1px solid #2a2a3e;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-header h2 {
+      font-size: 1.5rem;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: #e0e0e0;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      background: #0a0a0a;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .cart-item-price {
+      color: #00ff88;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .btn-remove {
+      background: #ff6b6b;
+      color: white;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .cart-total {
+      border-top: 2px solid #2a2a3e;
+      padding-top: 1rem;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-total-label {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .cart-total-value {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #00ff88;
+    }
+
+    .checkout-form {
+      margin-top: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #e0e0e0;
+      font-weight: 500;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      background: #0a0a0a;
+      border: 2px solid #2a2a3e;
+      border-radius: 6px;
+      color: #e0e0e0;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #5b6fff;
+    }
+
+    .payment-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .payment-method {
+      padding: 1rem;
+      background: #0a0a0a;
+      border: 2px solid #2a2a3e;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .payment-method:hover {
+      border-color: #5b6fff;
+    }
+
+    .payment-method.active {
+      border-color: #5b6fff;
+      background: rgba(91, 111, 255, 0.1);
+    }
+
+    .payment-method-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .payment-method-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e0e0e0;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #a0a0a0;
+    }
+
+    .empty-cart h3 {
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #a0a0a0;
+    }
+
+    .pagination-container {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .pagination-info {
+      color: #a0a0a0;
+      margin-bottom: 1rem;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pagination button {
+      padding: 0.5rem 0.75rem;
+      background: #1a1a2e;
+      border: 2px solid #2a2a3e;
+      color: #e0e0e0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      font-weight: 500;
+      min-width: 40px;
+    }
+
+    .pagination button:hover {
+      border-color: #5b6fff;
+      background: rgba(91, 111, 255, 0.1);
+    }
+
+    .pagination button.active {
+      background: #5b6fff;
+      color: white;
+      border-color: #5b6fff;
+    }
+
+    .pagination button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Seção Porque Escolher */
+    .why-choose-section {
+      background: #0f0f0f;
+      padding: 4rem 2rem;
+      margin-top: 4rem;
+    }
+
+    .why-choose-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .why-choose-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 3rem;
+      color: #e0e0e0;
+    }
+
+    .why-choose-title .highlight {
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+
+    .why-choose-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .why-choose-card {
+      background: #1a1a1a;
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid #2a2a2a;
+      transition: all 0.3s ease;
+    }
+
+    .why-choose-card:hover {
+      transform: translateY(-5px);
+      border-color: #ff6b6b;
+      box-shadow: 0 8px 24px rgba(255, 107, 107, 0.2);
+    }
+
+    .why-choose-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .why-choose-card h3 {
+      color: #ffffff;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .why-choose-card p {
+      color: #b0b0b0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .why-choose-card a {
+      color: #ff6b6b;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .why-choose-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Seção de Depoimentos */
+    .testimonials-section {
+      background: #0a0a0a;
+      padding: 4rem 2rem;
+      margin-top: 0;
+    }
+
+    .testimonials-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .testimonials-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 3rem;
+      color: #e0e0e0;
+    }
+
+    .testimonials-title .percentage {
+      color: #ff6b6b;
+      font-weight: bold;
+      font-size: 2.5rem;
+    }
+
+    .testimonials-carousel {
+      position: relative;
+      overflow: hidden;
+      padding: 0 3rem;
+    }
+
+    .testimonials-track {
+      display: flex;
+      gap: 2rem;
+      transition: transform 0.5s ease;
+    }
+
+    .testimonial-card {
+      min-width: calc(33.333% - 1.5rem);
+      background: #1a1a1a;
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid #2a2a2a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5b6fff, #00ccff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .testimonial-info h4 {
+      color: #ffffff;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .testimonial-info p {
+      color: #808080;
+      font-size: 0.85rem;
+    }
+
+    .testimonial-text {
+      color: #b0b0b0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .testimonials-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .testimonials-nav button {
+      pointer-events: all;
+      background: #2a2a2a;
+      border: 1px solid #3a3a3a;
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .testimonials-nav button:hover {
+      background: #ff6b6b;
+      border-color: #ff6b6b;
+    }
+
+    .testimonials-nav button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 1024px) {
+      .testimonial-card {
+        min-width: calc(50% - 1rem);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .why-choose-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonials-carousel {
+        padding: 0 2rem;
+      }
+
+      .testimonial-card {
+        min-width: 100%;
+      }
+    }
+
+    footer {
+      background: #0a0a0a;
+      border-top: 1px solid #1a1a2e;
+      padding: 3rem 2rem;
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h3 {
+      color: #ffffff;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-section ul li a {
+      color: #a0a0a0;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section ul li a:hover {
+      color: #5b6fff;
+    }
+
+    .footer-section p {
+      color: #a0a0a0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo-icon {
+      background: linear-gradient(135deg, #00ff88, #00ccff);
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #0a0a0a;
+      font-size: 0.9rem;
+    }
+
+    .footer-logo-text {
+      color: #ff9966;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .footer-divider {
+      border-top: 1px solid #1a1a2e;
+      padding-top: 2rem;
+      margin-top: 2rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copyright {
+      color: #808080;
+      font-size: 0.85rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-social a {
+      color: #a0a0a0;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-size: 1.2rem;
+      display: inline-block;
+      line-height: 1;
+    }
+
+    .footer-social a:hover {
+      color: #5b6fff;
+    }
+
+    .footer-social svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+
+      .payment-methods {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+          .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .lang-btn {
+            padding: 0.3rem 0.6rem;
+            border: 2px solid #2a2a3e;
+            color: #e0e0e0;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: #5b6fff;
+            color: white;
+            border-color: #5b6fff;
+        }
+    </style>
+<style>
+        .floating-whatsapp-btn {
+            position: fixed !important;
+            bottom: 20px !important;
+            right: 20px !important;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366; /* WhatsApp Green */
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            line-height: 60px;
+            z-index: 9999;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .floating-whatsapp-btn:hover {
+            background-color: #128c7e;
+            transform: scale(1.1);
+        }
+            .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .lang-btn {
+            padding: 0.3rem 0.6rem;
+            border: 2px solid #2a2a3e;
+            color: #e0e0e0;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: #5b6fff;
+            color: white;
+            border-color: #5b6fff;
+        }
+    </style>
+   
+</head>
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // Sistema de Internacionalização
+    const translations = {
+      pt: {
+        'header.about': 'Sobre Nós',
+        'header.reseller': 'Seja um Revendedor',
+        'header.contact': 'Contato',
+        'header.login': 'Login / Criar Conta',
+        'header.hello': 'Olá',
+        'hero.title.premium': 'Assinaturas',
+        'hero.title.subscriptions': 'Premium',
+        'hero.title.prices': 'com Preços Incríveis',
+        'hero.subtitle': 'Acesso a serviços premium por uma fração do preço. Netflix, Spotify, ChatGPT e muito mais.',
+        'search.placeholder': 'Buscar por nome ou descrição...',
+        'category.all': 'Todas',
+        'products.count': 'assinaturas encontradas',
+        'products.loading': 'Carregando produtos...',
+        'products.sold': 'vendidos',
+        'products.perMonth': 'por mês',
+        'products.buy': 'Comprar',
+        'pagination.page': 'Página',
+        'pagination.of': 'de',
+        'pagination.first': 'Primeira',
+        'pagination.previous': 'Anterior',
+        'pagination.next': 'Próxima',
+        'pagination.last': 'Última',
+        'testimonials.title': 'de Usuários Satisfeitos',
+        'footer.about': 'Marketplace de assinaturas premium com os melhores preços do mercado. Acesso a serviços premium compartilhados por uma fração do preço.',
+        'footer.navigation': 'Navegação',
+        'footer.support': 'Suporte',
+        'footer.social': 'Redes Sociais',
+        'footer.copyright': '© 2025 Stacsy Marketplace. Todos os direitos reservados.',
+      },
+      en: {
+        'header.about': 'About Us',
+        'header.reseller': 'Become a Reseller',
+        'header.contact': 'Contact',
+        'header.login': 'Login / Sign Up',
+        'header.hello': 'Hello',
+        'hero.title.premium': 'Premium',
+        'hero.title.subscriptions': 'Subscriptions',
+        'hero.title.prices': 'at Amazing Prices',
+        'hero.subtitle': 'Access premium services for a fraction of the price. Netflix, Spotify, ChatGPT and much more.',
+        'search.placeholder': 'Search by name or description...',
+        'category.all': 'All',
+        'products.count': 'subscriptions found',
+        'products.loading': 'Loading products...',
+        'products.sold': 'sold',
+        'products.perMonth': 'per month',
+        'products.buy': 'Buy',
+        'pagination.page': 'Page',
+        'pagination.of': 'of',
+        'pagination.first': 'First',
+        'pagination.previous': 'Previous',
+        'pagination.next': 'Next',
+        'pagination.last': 'Last',
+        'testimonials.title': 'of Satisfied Users',
+        'footer.about': 'Premium subscription marketplace with the best market prices. Access to shared premium services for a fraction of the price.',
+        'footer.navigation': 'Navigation',
+        'footer.support': 'Support',
+        'footer.social': 'Social Media',
+        'footer.copyright': '© 2025 Stacsy Marketplace. All rights reserved.',
+      }
+    };
+
+    // Função para buscar o status de autenticação
+    const fetchUser = async () => {
+        try {
+            const res = await fetch('/api/auth/me');
+            if (res.ok) {
+                const data = await res.json();
+                return data.user;
+            }
+            return null;
+        } catch (err) {
+            return null;
+        }
+    };
+
+    // Função para fazer logout
+    const handleLogout = async () => {
+        try {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            window.location.reload(); // Recarregar a página para atualizar o estado
+        } catch (err) {
+            alert('Erro ao fazer logout.');
+        }
+    };
+
+    function App() {
+      const [products, setProducts] = useState([]);
+      const [filteredProducts, setFilteredProducts] = useState([]);
+      const [categories, setCategories] = useState([]);
+      const [selectedCategory, setSelectedCategory] = useState('All');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [cart, setCart] = useState({ items: [], total: 0 });
+      const [showCart, setShowCart] = useState(false);
+      const [showCheckout, setShowCheckout] = useState(false);
+      const [selectedProduct, setSelectedProduct] = useState(null);
+      const [paymentConfig, setPaymentConfig] = useState({ stripe: { enabled: false }, mercadopago: { enabled: false } });
+      const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('');
+      const [loading, setLoading] = useState(true);
+      const [user, setUser] = useState(null);
+      const [currentPage, setCurrentPage] = useState(1);
+      const [currentTestimonial, setCurrentTestimonial] = useState(0);
+      const [language, setLanguage] = useState(localStorage.getItem('language') || 'pt');
+
+      // Função de tradução
+      const t = (key) => {
+        return translations[language]?.[key] || translations['pt'][key] || key;
+      };
+
+      // Função para mudar idioma
+      const changeLanguage = (lang) => {
+        setLanguage(lang);
+        localStorage.setItem('language', lang);
+        document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+      };
+      const [checkoutData, setCheckoutData] = useState({
+        email: '',
+        fullName: '',
+        address: '',
+        city: '',
+        zipCode: ''
+      });
+
+      useEffect(() => {
+        const fetchData = async () => {
+          try {
+            const [productsRes, categoriesRes, paymentRes, userRes] = await Promise.all([
+              fetch('/api/products'),
+              fetch('/api/categories'),
+              fetch('/api/payment/config'),
+              fetch('/api/auth/me')
+            ]);
+            const productsData = await productsRes.json();
+            const categoriesData = await categoriesRes.json();
+            const paymentData = await paymentRes.json();
+            const userData = userRes.ok ? await userRes.json() : { user: null };
+
+            setUser(userData.user);
+            
+            setProducts(productsData);
+            setFilteredProducts(productsData);
+            setCategories([t('category.all'), ...categoriesData]);
+            setPaymentConfig(paymentData);
+            
+            if (paymentData.stripe.enabled) {
+              setSelectedPaymentMethod('stripe');
+            } else if (paymentData.mercadopago.enabled) {
+              setSelectedPaymentMethod('mercadopago');
+            }
+            
+            setLoading(false);
+          } catch (err) {
+            console.error('Erro ao carregar dados:', err);
+            setLoading(false);
+          }
+        };
+        fetchData();
+        loadCart();
+      }, []);
+
+      const loadCart = async () => {
+        try {
+          const res = await fetch('/api/cart');
+          const data = await res.json();
+          setCart(data);
+        } catch (err) {
+          console.error('Erro ao carregar carrinho:', err);
+        }
+      };
+
+      useEffect(() => {
+        let filtered = products;
+
+        // Não filtrar se for a categoria "Todas" ou "All"
+        if (selectedCategory !== 'All' && selectedCategory !== 'Todas' && selectedCategory !== t('category.all')) {
+          filtered = filtered.filter(p => p.category === selectedCategory);
+        }
+
+        if (searchQuery) {
+          const query = searchQuery.toLowerCase();
+          filtered = filtered.filter(p =>
+            p.name.toLowerCase().includes(query) ||
+            p.description.toLowerCase().includes(query)
+          );
+        }
+
+        setFilteredProducts(filtered);
+        setCurrentPage(1); // Resetar página ao filtrar
+      }, [selectedCategory, searchQuery, products, language]);
+
+      const handleAddToCart = async (productId) => {
+        try {
+          const res = await fetch('/api/cart/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId, quantity: 1 })
+          });
+          const data = await res.json();
+          setCart(data);
+          alert('Produto adicionado ao carrinho!');
+        } catch (err) {
+          console.error('Erro ao adicionar ao carrinho:', err);
+          alert('Erro ao adicionar ao carrinho');
+        }
+      };
+
+      const handleRemoveFromCart = async (productId) => {
+        try {
+          const res = await fetch('/api/cart/remove', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId })
+          });
+          const data = await res.json();
+          setCart(data);
+        } catch (err) {
+          console.error('Erro ao remover do carrinho:', err);
+        }
+      };
+
+      const handleCheckout = async (e) => {
+        e.preventDefault();
+        
+        if (!selectedPaymentMethod) {
+          alert('Selecione um método de pagamento');
+          return;
+        }
+
+        if (!checkoutData.email || !checkoutData.fullName) {
+          alert('Preencha todos os campos obrigatórios');
+          return;
+        }
+
+        try {
+          const endpoint = selectedPaymentMethod === 'stripe' 
+            ? '/api/checkout/stripe' 
+            : '/api/checkout/mercadopago';
+
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(checkoutData)
+          });
+
+          const data = await res.json();
+
+          if (data.success && data.checkoutUrl) {
+            window.location.href = data.checkoutUrl;
+          } else {
+            alert('Erro ao processar checkout: ' + (data.error || 'Erro desconhecido'));
+          }
+        } catch (err) {
+          console.error('Erro no checkout:', err);
+          alert('Erro ao processar checkout');
+        }
+      };
+
+      const getProductLogo = (name) => {
+        // Mapeamento de palavras-chave para o nome do arquivo da logo
+        const logoMap = {
+          'Netflix': 'netflix.png',
+          'Spotify': 'spotify.png',
+          'ChatGPT': 'chatgpt.png',
+          'Adobe': 'adobe.png',
+          'Disney': 'disney.png',
+          'YouTube': 'youtube.png',
+          'Midjourney': 'midjourney.png',
+          'Skywork': 'skywork.png',
+          'Manus': 'manus.png',
+          'Coursera': 'coursera.png',
+          'Duolingo': 'duolingo.png',
+          'CapCut': 'capcut.png',
+          'Canva': 'canva.png',
+          'Figma': 'figma.png',
+          'Gemini': 'gemini.png',
+          'Claude': 'claude.png',
+          'Crunchyroll': 'crunchyroll.png',
+          'Gamma': 'gamma.png',
+          'Perplexity': 'perplexity.png',
+          'Edimakor': 'edimakor.png'
+    
+        };
+
+        let logoFileName = 'default.png'; // Logo padrão, caso não encontre
+        
+        for (const [key, fileName] of Object.entries(logoMap)) {
+            if (name.includes(key)) {
+                logoFileName = fileName;
+                break;
+            }
+        }
+
+        // Retorna a tag <img> com o caminho da logo
+        return `<img src="/assets/logos/${logoFileName}" alt="${name} Logo" style="width: 100%; height: 100%; object-fit: contain;" />`;
+      };
+
+      // Lógica de Paginação
+      const productsPerPage = 12;
+      const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+      const startIndex = (currentPage - 1) * productsPerPage;
+      const endIndex = startIndex + productsPerPage;
+      const paginatedProducts = filteredProducts.slice(startIndex, endIndex);
+
+      const handlePageChange = (page) => {
+        setCurrentPage(page);
+        window.scrollTo({ top: 300, behavior: 'smooth' });
+      };
+
+      return (
+
+        <>
+          <header>
+            <div className="logo">
+              <div className="logo-icon">S</div>
+              <span className="logo-text">Stacsy</span>
+            </div>
+            <div className="header-right">
+              <div className="language-selector">
+                <button 
+                  onClick={() => changeLanguage('pt')} 
+                  className={`lang-btn ${language === 'pt' ? 'active-lang' : ''}`}
+                >
+                  PT-BR
+                </button>
+                <button 
+                  onClick={() => changeLanguage('en')} 
+                  className={`lang-btn ${language === 'en' ? 'active-lang' : ''}`}
+                >
+                  EN
+                </button>
+              </div>
+              <a href="/sobre.html" className="btn-secondary" style={{textDecoration: 'none'}}><span>{t('header.about')}</span></a>
+              <a href="/revendedor.html" className="btn-secondary" style={{textDecoration: 'none'}}><span>{t('header.reseller')}</span></a>
+              <a href="/contact.html" className="btn-secondary" style={{textDecoration: 'none'}}><span>{t('header.contact')}</span></a>
+              {user ? (
+                <a href="/login.html" className="btn-secondary" style={{textDecoration: 'none'}}><span>{t('header.hello')}, {user.full_name.split(' ')[0]}</span></a>
+              ) : (
+                <a href="/login.html" className="btn-primary" style={{textDecoration: 'none'}}><span>{t('header.login')}</span></a>
+              )}
+              <button className="btn-cart" onClick={() => setShowCart(true)}>
+                🛒
+                {cart.items.length > 0 && <span className="cart-count">{cart.items.length}</span>}
+              </button>
+            </div>
+          </header>
+
+          <section className="hero">
+            <h1>
+              <span className="highlight-blue">{t('hero.title.premium')}</span>{' '}
+              <span className="highlight-orange">{t('hero.title.subscriptions')}</span><br />
+              <span className="highlight-white">{t('hero.title.prices')}</span>
+            </h1>
+            <p>{t('hero.subtitle')}</p>
+          </section>
+
+          <section className="search-section">
+            <div className="search-box">
+              <input
+                type="text"
+                placeholder={t('search.placeholder')}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
+
+            <div className="categories">
+              {categories.map(cat => (
+                <button
+                  key={cat}
+                  className={`category-btn ${selectedCategory === cat ? 'active' : ''}`}
+                  onClick={() => setSelectedCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="products-section">
+            <div className="products-count">
+              {filteredProducts.length} {t('products.count')}
+            </div>
+
+            {loading ? (
+              <div className="loading">{t('products.loading')}</div>
+            ) : (
+              <>
+                <div className="products-grid">
+                  {paginatedProducts.map(product => (
+                    <div key={product.id} className="product-card" onClick={() => window.location.href = `/product.html?id=${product.id}`}>
+                      <div className="product-image">
+                        {product.image_url && (product.image_url.startsWith('/') || product.image_url.startsWith('http')) ? (
+                          <img src={product.image_url} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        ) : (
+                          <div className="product-icon" dangerouslySetInnerHTML={{ __html: getProductLogo(product.name) }} />
+                        )}
+                        <div className="sold-badge">{product.sold_count} {t('products.sold')}</div>
+                      </div>
+                      <div className="product-content">
+                        <h3 className="product-name">{product.name}</h3>
+                        <p className="product-description">{product.description.substring(0, 80)}...</p>
+                        <div className="product-footer">
+                          <div>
+                            <span className="product-price-label">{t('products.perMonth')}</span>
+                            <div className="product-price">R$ {product.price.toFixed(2)}</div>
+                          </div>
+                          <div className="product-actions">
+                            <button
+                              className="btn-buy"
+                              onClick={(e) => { e.stopPropagation(); handleAddToCart(product.id); }}
+                            >
+                              {t('products.buy')}
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {totalPages > 1 && (
+                  <div className="pagination-container">
+                    <div className="pagination-info">
+                      {t('pagination.page')} {currentPage} {t('pagination.of')} {totalPages}
+                    </div>
+                    <div className="pagination">
+                      <button onClick={() => handlePageChange(1)} disabled={currentPage === 1}>{t('pagination.first')}</button>
+                      <button onClick={() => handlePageChange(currentPage - 1)} disabled={currentPage === 1}>{t('pagination.previous')}</button>
+                      {[...Array(totalPages).keys()].map(page => (
+                        <button
+                          key={page + 1}
+                          onClick={() => handlePageChange(page + 1)}
+                          className={currentPage === page + 1 ? 'active' : ''}
+                        >
+                          {page + 1}
+                        </button>
+                      ))}
+                      <button onClick={() => handlePageChange(currentPage + 1)} disabled={currentPage === totalPages}>{t('pagination.next')}</button>
+                      <button onClick={() => handlePageChange(totalPages)} disabled={currentPage === totalPages}>{t('pagination.last')}</button>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+
+          {/* Modal de Detalhes do Produto */}
+          {selectedProduct && (
+            <div className="modal active" onClick={() => setSelectedProduct(null)}>
+              <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                <div className="modal-header">
+                  <h2>{selectedProduct.name}</h2>
+                  <button className="modal-close" onClick={() => setSelectedProduct(null)}>×</button>
+                </div>
+                <div className="modal-body">
+                  <p><strong>Preço:</strong> R$ {selectedProduct.price.toFixed(2)}/mês</p>
+                  <p>{selectedProduct.description}</p>
+                  <p><strong>Recursos Incluídos:</strong></p>
+                  <ul>
+                    {selectedProduct.features && JSON.parse(selectedProduct.features).map((feature, idx) => (
+                      <li key={idx}>{feature}</li>
+                    ))}
+                  </ul>
+                  <p><strong>Já vendido para:</strong> {selectedProduct.sold_count} clientes</p>
+                </div>
+                <div className="modal-footer" style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem' }}>
+                  <button className="btn-secondary" onClick={() => setSelectedProduct(null)}>Fechar</button>
+                  <button className="btn-secondary" onClick={() => window.location.href = `/product.html?id=${selectedProduct.id}`}>Ver Detalhes</button>
+                  <button className="btn-primary" onClick={() => { handleAddToCart(selectedProduct.id); setSelectedProduct(null); }}>Adicionar ao Carrinho</button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Modal do Carrinho */}
+          {showCart && (
+            <div className="modal active" onClick={() => setShowCart(false)}>
+              <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                <div className="modal-header">
+                  <h2>🛒 Meu Carrinho</h2>
+                  <button className="modal-close" onClick={() => setShowCart(false)}>×</button>
+                </div>
+
+                {cart.items.length === 0 ? (
+                  <div className="empty-cart">
+                    <h3>Carrinho Vazio</h3>
+                    <p>Adicione produtos ao carrinho para continuar</p>
+                    <button className="btn-primary" onClick={() => setShowCart(false)}>
+                      Continuar Comprando
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <div>
+                      {cart.items.map(item => (
+                        <div key={item.id} className="cart-item">
+                          <div className="cart-item-info">
+                            <div className="cart-item-name">{item.name}</div>
+                            <div className="cart-item-price">R$ {item.price.toFixed(2)}</div>
+                          </div>
+                          <div className="cart-item-actions">
+                            <button 
+                              className="btn-remove"
+                              onClick={() => handleRemoveFromCart(item.id)}
+                            >
+                              Remover
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="cart-total">
+                      <span className="cart-total-label">Total:</span>
+                      <span className="cart-total-value">R$ {cart.total.toFixed(2)}</span>
+                    </div>
+
+                    <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem' }}>
+                      <button className="btn-secondary" onClick={() => setShowCart(false)}>
+                        Continuar Comprando
+                      </button>
+                      <button 
+                        className="btn-primary" 
+                        onClick={() => { setShowCart(false); setShowCheckout(true); }}
+                      >
+                        Finalizar Compra
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Modal de Checkout */}
+          {showCheckout && (
+            <div className="modal active" onClick={() => setShowCheckout(false)}>
+              <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                <div className="modal-header">
+                  <h2>💳 Finalizar Compra</h2>
+                  <button className="modal-close" onClick={() => setShowCheckout(false)}>×</button>
+                </div>
+
+                <div className="cart-total" style={{ marginBottom: '1.5rem' }}>
+                  <span className="cart-total-label">Total a Pagar:</span>
+                  <span className="cart-total-value">R$ {cart.total.toFixed(2)}</span>
+                </div>
+
+                <form onSubmit={handleCheckout} className="checkout-form">
+                  <div className="form-group">
+                    <label>Email *</label>
+                    <input type="email" required value={checkoutData.email} onChange={(e) => setCheckoutData({...checkoutData, email: e.target.value})} placeholder="seu@email.com" />
+                  </div>
+                  <div className="form-group">
+                    <label>Nome Completo *</label>
+                    <input type="text" required value={checkoutData.fullName} onChange={(e) => setCheckoutData({...checkoutData, fullName: e.target.value})} placeholder="Seu nome completo" />
+                  </div>
+                  <div className="form-group">
+                    <label>Endereço</label>
+                    <input type="text" value={checkoutData.address} onChange={(e) => setCheckoutData({...checkoutData, address: e.target.value})} placeholder="Rua, número, complemento" />
+                  </div>
+                  <div className="form-group">
+                    <label>Cidade</label>
+                    <input type="text" value={checkoutData.city} onChange={(e) => setCheckoutData({...checkoutData, city: e.target.value})} placeholder="Sua cidade" />
+                  </div>
+                  <div className="form-group">
+                    <label>CEP</label>
+                    <input type="text" value={checkoutData.zipCode} onChange={(e) => setCheckoutData({...checkoutData, zipCode: e.target.value})} placeholder="00000-000" />
+                  </div>
+                  <div className="form-group">
+                    <label>Método de Pagamento *</label>
+                    <div className="payment-methods">
+                      {paymentConfig.stripe.enabled && (
+                        <div className={`payment-method ${selectedPaymentMethod === 'stripe' ? 'active' : ''}`} onClick={() => setSelectedPaymentMethod('stripe')}>
+                          <div className="payment-method-icon">💳</div>
+                          <div className="payment-method-name">Stripe</div>
+                          <div style={{ fontSize: '0.75rem', color: '#a0a0a0' }}>Cartão de Crédito</div>
+                        </div>
+                      )}
+                      {paymentConfig.mercadopago.enabled && (
+                        <div className={`payment-method ${selectedPaymentMethod === 'mercadopago' ? 'active' : ''}`} onClick={() => setSelectedPaymentMethod('mercadopago')}>
+                          <div className="payment-method-icon">🇧🇷</div>
+                          <div className="payment-method-name">Mercado Pago</div>
+                          <div style={{ fontSize: '0.75rem', color: '#a0a0a0' }}>Pix, Boleto, Cartão</div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem' }}>
+                    <button type="button" className="btn-secondary" onClick={() => setShowCheckout(false)}>Voltar</button>
+                    <button type="submit" className="btn-primary">Ir para Pagamento</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
+
+          {/* Seção Porque Escolher a Stacsy */}
+          <section className="why-choose-section">
+            <div className="why-choose-container">
+              <h2 className="why-choose-title">
+                Por que <span className="highlight">mais e mais</span> pessoas escolhem <span className="highlight">Stacsy</span>?
+              </h2>
+              
+              <div className="why-choose-grid">
+                <div className="why-choose-card">
+                  <div className="why-choose-icon">🔔</div>
+                  <h3>Entrega em Tempo Real</h3>
+                  <p>Entrega em tempo real após pagamento sem espera, chegada rápida para dissipar suas preocupações</p>
+                </div>
+
+                <div className="why-choose-card">
+                  <div className="why-choose-icon">🔐</div>
+                  <h3>Reinicialização Rápida de Senha</h3>
+                  <p>Clique em <strong>redefinir senha</strong> na página de assinatura sem espera e operação manual</p>
+                </div>
+
+                <div className="why-choose-card">
+                  <div className="why-choose-icon">🛡️</div>
+                  <h3>Certificado SSL</h3>
+                  <p>Os pagamentos ocorrem em um ambiente seguro com certificado de segurança SSL</p>
+                </div>
+
+                <div className="why-choose-card">
+                  <div className="why-choose-icon">🎧</div>
+                  <h3>Suporte ao Vivo 24/7</h3>
+                  <p>Stacsy oferece atendimento ao cliente privado on-line 24 horas por dia, 7 dias por semana, ajudando você a ter uma boa experiência</p>
+                </div>
+
+                <div className="why-choose-card">
+                  <div className="why-choose-icon">🏷️</div>
+                  <h3>Premium Acessível</h3>
+                  <p>Obtenha uma assinatura premium por um preço menor.</p>
+                </div>
+
+                <div className="why-choose-card">
+                  <div className="why-choose-icon">💰</div>
+                  <h3>Garantia de Reembolso</h3>
+                  <p>Oferecemos proteção ao comprador, com reembolsos disponíveis em 24 horas. <a href="#">Política de reembolso</a></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Seção de Depoimentos */}
+          <section className="testimonials-section">
+            <div className="testimonials-container">
+              <h2 className="testimonials-title">
+                <span className="percentage">98%</span> {t('testimonials.title')}
+              </h2>
+              
+              <div className="testimonials-carousel">
+                <div className="testimonials-track" style={{ transform: `translateX(-${currentTestimonial * 33.333}%)` }}>
+                  <div className="testimonial-card">
+                    <div className="testimonial-header">
+                      <div className="testimonial-avatar">👤</div>
+                      <div className="testimonial-info">
+                        <h4>Carlos Silva</h4>
+                        <p>BR</p>
+                      </div>
+                    </div>
+                    <p className="testimonial-text">
+                      "A Stacsy é a melhor plataforma onde consigo assinar serviços premium. Não preciso me preocupar com gestão de contas e senhas. Posso usar com minha família e amigos para assistir nossos programas favoritos, é uma ótima plataforma!"
+                    </p>
+                  </div>
+
+                  <div className="testimonial-card">
+                    <div className="testimonial-header">
+                      <div className="testimonial-avatar">👩</div>
+                      <div className="testimonial-info">
+                        <h4>Ana Paula</h4>
+                        <p>BR</p>
+                      </div>
+                    </div>
+                    <p className="testimonial-text">
+                      "Experimentei o serviço de assinatura no site Stacsy, eles cobram, mas os preços são baixos e razoáveis. O suporte ao cliente online respondeu minhas perguntas e dedicou tempo para me explicar. O suporte me ajudou muito, confio neles!"
+                    </p>
+                  </div>
+
+                  <div className="testimonial-card">
+                    <div className="testimonial-header">
+                      <div className="testimonial-avatar">👨</div>
+                      <div className="testimonial-info">
+                        <h4>João Oliveira</h4>
+                        <p>BR</p>
+                      </div>
+                    </div>
+                    <p className="testimonial-text">
+                      "Comprei a assinatura do Netflix na Stacsy, a conta do Netflix é sempre renovável, não tenho que me preocupar em trocar de conta, é uma plataforma que me serve perfeitamente."
+                    </p>
+                  </div>
+
+                  <div className="testimonial-card">
+                    <div className="testimonial-header">
+                      <div className="testimonial-avatar">👩</div>
+                      <div className="testimonial-info">
+                        <h4>Mariana Costa</h4>
+                        <p>BR</p>
+                      </div>
+                    </div>
+                    <p className="testimonial-text">
+                      "Serviço excelente! Consegui economizar muito nas minhas assinaturas mensais. O atendimento é rápido e sempre que preciso de ajuda, sou prontamente atendida. Super recomendo!"
+                    </p>
+                  </div>
+
+                  <div className="testimonial-card">
+                    <div className="testimonial-header">
+                      <div className="testimonial-avatar">👨</div>
+                      <div className="testimonial-info">
+                        <h4>Pedro Santos</h4>
+                        <p>BR</p>
+                      </div>
+                    </div>
+                    <p className="testimonial-text">
+                      "A melhor decisão que tomei foi assinar pela Stacsy. Preços incríveis, entrega instantânea e suporte que realmente funciona. Já indiquei para vários amigos!"
+                    </p>
+                  </div>
+
+                  <div className="testimonial-card">
+                    <div className="testimonial-header">
+                      <div className="testimonial-avatar">👩</div>
+                      <div className="testimonial-info">
+                        <h4>Fernanda Lima</h4>
+                        <p>BR</p>
+                      </div>
+                    </div>
+                    <p className="testimonial-text">
+                      "Plataforma confiável e segura. Uso há meses e nunca tive problemas. Os preços são muito melhores que os oficiais e a qualidade é a mesma. Vale muito a pena!"
+                    </p>
+                  </div>
+
+                  <div className="testimonial-card">
+                    <div className="testimonial-header">
+                      <div className="testimonial-avatar">👨</div>
+                      <div className="testimonial-info">
+                        <h4>Ricardo Almeida</h4>
+                        <p>BR</p>
+                      </div>
+                    </div>
+                    <p className="testimonial-text">
+                      "Incrível! Consegui acesso a todos os serviços que eu queria por um preço que cabe no meu bolso. A entrega é instantânea e o suporte sempre me ajuda quando preciso. Recomendo demais!"
+                    </p>
+                  </div>
+
+                  <div className="testimonial-card">
+                    <div className="testimonial-header">
+                      <div className="testimonial-avatar">👩</div>
+                      <div className="testimonial-info">
+                        <h4>Juliana Rocha</h4>
+                        <p>BR</p>
+                      </div>
+                    </div>
+                    <p className="testimonial-text">
+                      "Estava cética no início, mas depois de usar por 3 meses posso dizer que é totalmente confiável. Preços justos, serviço de qualidade e suporte atencioso. Não troco por nada!"
+                    </p>
+                  </div>
+
+                  <div className="testimonial-card">
+                    <div className="testimonial-header">
+                      <div className="testimonial-avatar">👨</div>
+                      <div className="testimonial-info">
+                        <h4>Lucas Ferreira</h4>
+                        <p>BR</p>
+                      </div>
+                    </div>
+                    <p className="testimonial-text">
+                      "Melhor custo-benefício que já encontrei! Consigo ter acesso a várias plataformas premium pagando muito menos. O processo é simples e rápido. Super satisfeito com a Stacsy!"
+                    </p>
+                  </div>
+
+                  <div className="testimonial-card">
+                    <div className="testimonial-header">
+                      <div className="testimonial-avatar">👩</div>
+                      <div className="testimonial-info">
+                        <h4>Beatriz Martins</h4>
+                        <p>BR</p>
+                      </div>
+                    </div>
+                    <p className="testimonial-text">
+                      "Uso a Stacsy há mais de 6 meses e nunca tive dor de cabeça. Tudo funciona perfeitamente, as contas são renováveis e o preço é imbatível. Já indiquei para toda minha família!"
+                    </p>
+                  </div>
+                </div>
+
+                <div className="testimonials-nav">
+                  <button onClick={() => setCurrentTestimonial(Math.max(0, currentTestimonial - 1))} disabled={currentTestimonial === 0}>‹</button>
+                  <button onClick={() => setCurrentTestimonial(Math.min(7, currentTestimonial + 1))} disabled={currentTestimonial === 7}>›</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <footer>
+            <div className="footer-content">
+              <div className="footer-section">
+                <div className="footer-logo">
+                  <div className="footer-logo-icon">S</div>
+                  <span className="footer-logo-text">Stacsy</span>
+                </div>
+                <p>{t('footer.about')}</p>
+              </div>
+
+              <div className="footer-section">
+                <h3>{t('footer.navigation')}</h3>
+                <ul>
+                  <li><a href="index.html">Início</a></li>
+                  <li><a href="index.html">Produtos</a></li>
+                  <li><a href="#">Categorias</a></li>
+                  <li><a href="#" onClick={(e) => { e.preventDefault(); setShowCart(true); }}>Carrinho</a></li>
+                </ul>
+              </div>
+
+              <div className="footer-section">
+                <h3>{t('footer.support')}</h3>
+                <ul>
+                  <li><a href="contact.html">Contato</a></li>
+                  <li><a href="faq.html">FAQ</a></li>
+                  <li><a href="termos.html">Termos de Serviço</a></li>
+                  <li><a href="#">Política de Privacidade</a></li>
+                </ul>
+              </div>
+
+              <div className="footer-section">
+                <h3>{t('footer.social')}</h3>
+                <ul>
+                  <li><a href="#">Facebook</a></li>
+                  <li><a href="#">Twitter</a></li>
+                  <li><a href="#">Instagram</a></li>
+                  <li><a href="#">LinkedIn</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="footer-divider">
+              <div className="footer-bottom">
+                <div className="footer-copyright">
+                  {t('footer.copyright')}
+                </div>
+                <div className="footer-social">
+                  <a href="#" title="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.04c-5.5 0-9.96 4.46-9.96 9.96 0 5.01 3.66 9.17 8.44 9.88v-6.98h-2.53v-2.9h2.53v-2.19c0-2.5 1.52-3.87 3.75-3.87 1.06 0 2.07.19 2.35.27v2.71h-1.61c-1.26 0-1.51.6-1.51 1.48v1.9h3.01l-.4 2.9h-2.61v6.98c4.78-.71 8.44-4.87 8.44-9.88 0-5.5-4.46-9.96-9.96-9.96z"/></svg>
+                  </a>
+                  <a href="#" title="Twitter">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 5.54c-.77.34-1.6.56-2.47.66.89-.53 1.57-1.37 1.89-2.37-.83.49-1.75.85-2.72 1.04-1.6-.7-3.46-.7-5.06 0-1.78.78-2.93 2.5-2.93 4.4v.46c-3.85-.19-7.27-2.04-9.56-4.85-.4.69-.63 1.5-.63 2.37 0 1.62.82 3.05 2.07 3.89-.76-.02-1.47-.23-2.09-.58v.06c0 2.2 1.56 4.03 3.63 4.44-.38.1-.78.15-1.19.15-.29 0-.57-.03-.84-.08.58 1.8 2.27 3.1 4.27 3.14-1.55 1.22-3.5 1.95-5.64 1.95-.37 0-.73-.02-1.09-.06 2.01 1.29 4.39 2.04 6.96 2.04 8.35 0 12.92-6.92 12.92-12.92 0-.19-.01-.38-.01-.57.89-.64 1.66-1.44 2.27-2.35z"/></svg>
+                  </a>
+                  <a href="#" title="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.069-4.849.069-3.205 0-3.584-.012-4.849-.069-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.849 0-3.205.012-3.584.069-4.849.149-3.225 1.664-4.771 4.919-4.919 1.266-.058 1.644-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.073 4.948.073 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.78-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.44-.645 1.44-1.44s-.645-1.44-1.44-1.44z"/></svg>
+                  </a>
+                  <a href="#" title="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.284-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/5534984417329" target="_blank" class="floating-whatsapp-btn" title="Fale Conosco pelo WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+<script>
+    function changeLanguage(lang) {
+        const currentPath = window.location.pathname;
+        let newPath;
+
+        if (lang === 'en') {
+            if (!currentPath.endsWith('.en.html')) {
+                newPath = currentPath.replace('.html', '.en.html');
+            } else {
+                // Já está em inglês
+                return;
+            }
+        } else if (lang === 'pt') {
+            if (!currentPath.endsWith('.en.html')) {
+                newPath = currentPath.replace('.en.html', '.html');
+            } else {
+                // Já está em português
+                return;
+            }
+        }
+
+        if (newPath) {
+            window.location.href = newPath;
+        }
+    }
+
+    // Adicionar estilo para o botão de idioma ativo
+    document.addEventListener('DOMContentLoaded', () => {
+        const currentPath = window.location.pathname;
+        const isEnglish = currentPath.endsWith('.en.html');
+
+        if (isEnglish) {
+            document.getElementById('lang-en').classList.add('active-lang');
+            document.getElementById('lang-pt').classList.remove('active-lang');
+        } else {
+            document.getElementById('lang-pt').classList.add('active-lang');
+            document.getElementById('lang-en').classList.remove('active-lang');
+        }
+    });
+</script>
+<script>
+    function changeLanguage(lang) {
+        // 1. Define o cookie para o servidor usar
+        document.cookie = `lang=${lang}; path=/; max-age=${7 * 24 * 60 * 60}`; // 7 dias
+
+        // 2. Redireciona para a página correta
+        const currentPath = window.location.pathname;
+        let newPath = currentPath;
+
+        if (lang === 'en') {
+            if (!currentPath.endsWith('.en.html')) {
+                // Se for a página base (ex: /index.html), muda para /index.en.html
+                newPath = currentPath.replace('.html', '.en.html');
+            }
+        } else if (lang === 'pt') {
+            if (currentPath.endsWith('.en.html')) {
+                // Se for a página em inglês, muda para a página em português
+                newPath = currentPath.replace('.en.html', '.html');
+            }
+        }
+
+        // Redireciona apenas se o caminho da URL mudou
+        if (newPath !== currentPath) {
+            window.location.href = newPath;
+        } else {
+            // Se o caminho não mudou (ex: já está em PT e clica em PT), apenas recarrega para garantir que o cookie seja lido
+            window.location.reload();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const currentPath = window.location.pathname;
+        const isEnglish = currentPath.endsWith('.en.html');
+
+        const langEn = document.getElementById('lang-en');
+        const langPt = document.getElementById('lang-pt');
+
+        if (langEn && langPt) {
+            if (isEnglish) {
+                langEn.classList.add('active-lang');
+                langPt.classList.remove('active-lang');
+            } else {
+                langPt.classList.add('active-lang');
+                langEn.classList.remove('active-lang');
+            }
+        }
+    });
+</script>
+</body>
+</html>

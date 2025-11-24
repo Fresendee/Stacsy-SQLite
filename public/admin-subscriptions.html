@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administração - Usuários e Assinaturas | Stacsy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card {
+            border: none;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .stat-card h3 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0;
+        }
+        .stat-card p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        .badge-active {
+            background-color: #28a745;
+        }
+        .badge-expired {
+            background-color: #dc3545;
+        }
+        .badge-cancelled {
+            background-color: #6c757d;
+        }
+        .badge-admin {
+            background-color: #ffc107;
+            color: #000;
+        }
+        .table-responsive {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .btn-action {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        .tab-content {
+            padding-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-shop"></i> Stacsy Admin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="bi bi-house"></i> Início
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link" id="userEmail"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="logout()">
+                            <i class="bi bi-box-arrow-right"></i> Sair
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">
+                    <i class="bi bi-shield-check"></i> Gerenciamento de Usuários e Assinaturas
+                </h1>
+            </div>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="row" id="statsContainer">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <p>Total de Usuários</p>
+                    <h3 id="totalUsers">0</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                    <p>Assinaturas Ativas</p>
+                    <h3 id="activeSubscriptions">0</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card" style="background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);">
+                    <p>Assinaturas Expiradas</p>
+                    <h3 id="expiredSubscriptions">0</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card" style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%);">
+                    <p>Assinaturas Canceladas</p>
+                    <h3 id="cancelledSubscriptions">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <ul class="nav nav-tabs" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button">
+                    <i class="bi bi-people"></i> Usuários
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="subscriptions-tab" data-bs-toggle="tab" data-bs-target="#subscriptions" type="button">
+                    <i class="bi bi-calendar-check"></i> Assinaturas
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="adminTabsContent">
+            <!-- Tab Usuários -->
+            <div class="tab-pane fade show active" id="users" role="tabpanel">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Lista de Usuários</h5>
+                        <button class="btn btn-primary btn-sm" onclick="refreshUsers()">
+                            <i class="bi bi-arrow-clockwise"></i> Atualizar
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="loading" id="usersLoading">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Carregando...</span>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Email</th>
+                                        <th>Nome</th>
+                                        <th>Admin</th>
+                                        <th>Status Assinatura</th>
+                                        <th>Data de Término</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Assinaturas -->
+            <div class="tab-pane fade" id="subscriptions" role="tabpanel">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Lista de Assinaturas</h5>
+                        <div>
+                            <select class="form-select form-select-sm d-inline-block w-auto me-2" id="statusFilter" onchange="filterSubscriptions()">
+                                <option value="">Todos os Status</option>
+                                <option value="active">Ativas</option>
+                                <option value="expired">Expiradas</option>
+                                <option value="cancelled">Canceladas</option>
+                            </select>
+                            <button class="btn btn-warning btn-sm me-2" onclick="checkExpiredSubscriptions()">
+                                <i class="bi bi-clock-history"></i> Verificar Expiradas
+                            </button>
+                            <button class="btn btn-primary btn-sm" onclick="refreshSubscriptions()">
+                                <i class="bi bi-arrow-clockwise"></i> Atualizar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="loading" id="subscriptionsLoading">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Carregando...</span>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Usuário</th>
+                                        <th>Email</th>
+                                        <th>Status</th>
+                                        <th>Início</th>
+                                        <th>Término</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="subscriptionsTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Criar Assinatura -->
+    <div class="modal fade" id="createSubscriptionModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Criar Assinatura</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="createSubscriptionForm">
+                        <input type="hidden" id="createSubUserId">
+                        <div class="mb-3">
+                            <label class="form-label">Usuário</label>
+                            <input type="text" class="form-control" id="createSubUserInfo" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Duração (dias)</label>
+                            <input type="number" class="form-control" id="createSubDuration" value="30" min="1" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="createSubAutoRenew">
+                            <label class="form-check-label" for="createSubAutoRenew">Renovação automática</label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="submitCreateSubscription()">Criar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Renovar Assinatura -->
+    <div class="modal fade" id="renewSubscriptionModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Renovar Assinatura</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="renewSubscriptionForm">
+                        <input type="hidden" id="renewSubId">
+                        <div class="mb-3">
+                            <label class="form-label">Assinatura ID</label>
+                            <input type="text" class="form-control" id="renewSubInfo" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Adicionar dias</label>
+                            <input type="number" class="form-control" id="renewSubDuration" value="30" min="1" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" onclick="submitRenewSubscription()">Renovar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Excluir Usuário -->
+    <div class="modal fade" id="deleteUserModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header" style="background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);">
+                    <h5 class="modal-title">Excluir Usuário</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-danger">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <strong>ATENÇÃO:</strong> Esta ação é irreversível.
+                    </p>
+                    <p>Tem certeza que deseja **EXCLUIR PERMANENTEMENTE** o usuário <strong id="deleteUserEmail"></strong>?</p>
+                    <p class="text-muted small">Todas as informações do usuário, incluindo histórico de assinaturas, serão removidas.</p>
+                    <input type="hidden" id="deleteUserId">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-danger" onclick="submitDeleteUser()">
+                        <i class="bi bi-trash"></i> Excluir Usuário
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Cancelar Assinatura -->
+    <div class="modal fade" id="cancelSubscriptionModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger">
+                    <h5 class="modal-title">Cancelar Assinatura</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="cancelSubscriptionForm">
+                        <input type="hidden" id="cancelSubId">
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            Tem certeza que deseja cancelar esta assinatura?
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Motivo do cancelamento (opcional)</label>
+                            <textarea class="form-control" id="cancelSubNotes" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Voltar</button>
+                    <button type="button" class="btn btn-danger" onclick="submitCancelSubscription()">
+                        <i class="bi bi-x-circle"></i> Confirmar Cancelamento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentUser = null;
+        
+        // Inicialização imediata das instâncias de modal
+        const createSubscriptionModalInstance = new bootstrap.Modal(document.getElementById('createSubscriptionModal'));
+        const renewSubscriptionModalInstance = new bootstrap.Modal(document.getElementById('renewSubscriptionModal'));
+        const cancelSubscriptionModalInstance = new bootstrap.Modal(document.getElementById('cancelSubscriptionModal'));
+        const deleteUserModalInstance = new bootstrap.Modal(document.getElementById('deleteUserModal'));
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', async () => {
+            await checkAuth();
+            await loadStats();
+            await loadUsers();
+        });
+
+        // Verificar autenticação e permissões
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/auth/me', {
+                    credentials: 'include'
+                });
+
+                if (!response.ok) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                const data = await response.json();
+                currentUser = data.user;
+
+                if (!currentUser.is_admin) {
+                    alert('Acesso negado. Você não tem permissões de administrador.');
+                    window.location.href = '/';
+                    return;
+                }
+
+                document.getElementById('userEmail').textContent = currentUser.email;
+            } catch (error) {
+                console.error('Erro ao verificar autenticação:', error);
+                window.location.href = '/login.html';
+            }
+        }
+
+        // Carregar estatísticas
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/admin/subscriptions/stats', {
+                    credentials: 'include'
+                });
+
+                if (!response.ok) throw new Error('Erro ao carregar estatísticas');
+
+                const data = await response.json();
+                const stats = data.stats;
+
+                document.getElementById('totalUsers').textContent = stats.totalUsers;
+                document.getElementById('activeSubscriptions').textContent = stats.activeSubscriptions;
+                document.getElementById('expiredSubscriptions').textContent = stats.expiredSubscriptions;
+                document.getElementById('cancelledSubscriptions').textContent = stats.cancelledSubscriptions;
+            } catch (error) {
+                console.error('Erro ao carregar estatísticas:', error);
+            }
+        }
+
+        // Carregar usuários
+        async function loadUsers() {
+            const loading = document.getElementById('usersLoading');
+            const tbody = document.getElementById('usersTableBody');
+
+            loading.style.display = 'block';
+            tbody.innerHTML = '';
+
+            try {
+                const response = await fetch('/api/admin/users?limit=1000', {
+                    credentials: 'include'
+                });
+
+                if (!response.ok) throw new Error('Erro ao carregar usuários');
+
+                const data = await response.json();
+                const users = data.users;
+
+                users.forEach(user => {
+                    const row = document.createElement('tr');
+                    
+                    const statusBadge = getSubscriptionStatusBadge(user.subscription_status, user.end_date);
+                    const adminBadge = user.is_admin ? '<span class="badge badge-admin ms-2">Admin</span>' : '';
+                    const endDate = user.end_date ? formatDate(user.end_date) : '-';
+
+                    row.innerHTML = `
+                        <td>${user.id}</td>
+                        <td>${user.email}${adminBadge}</td>
+                        <td>${user.full_name || '-'}</td>
+                        <td>
+                            ${user.is_admin ? 
+                                `<button class="btn btn-warning btn-action" onclick="removeAdmin(${user.id})" ${user.id === currentUser.id ? 'disabled' : ''}>
+                                    <i class="bi bi-shield-x"></i> Remover Admin
+                                </button>` :
+                                `<button class="btn btn-success btn-action" onclick="makeAdmin(${user.id})">
+                                    <i class="bi bi-shield-check"></i> Tornar Admin
+                                </button>`
+                            }
+                        </td>
+                        <td>${statusBadge}</td>
+                        <td>${endDate}</td>
+                        <td>
+                            ${user.subscription_id ?
+                                `<button class="btn btn-primary btn-action me-1" onclick="openRenewModal(${user.subscription_id}, '${user.email}')">
+                                    <i class="bi bi-arrow-repeat"></i> Renovar
+                                </button>
+                                <button class="btn btn-danger btn-action me-1" onclick="openCancelModal(${user.subscription_id})">
+                                    <i class="bi bi-x-circle"></i> Cancelar
+                                </button>` :
+                                `<button class="btn btn-success btn-action me-1" onclick="openCreateModal(${user.id}, '${user.email}', '${user.full_name}')">
+                                    <i class="bi bi-plus-circle"></i> Criar Assinatura
+                                </button>`
+                            }
+                            <button class="btn btn-danger btn-action" onclick="openDeleteUserModal(${user.id}, '${user.email}')" ${user.id === currentUser.id ? 'disabled' : ''}>
+                                <i class="bi bi-trash"></i> Excluir
+                            </button>
+                        </td>
+                    `;
+
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Erro ao carregar usuários:', error);
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center text-danger">Erro ao carregar usuários</td></tr>';
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        // Carregar assinaturas
+        async function loadSubscriptions(status = '') {
+            const loading = document.getElementById('subscriptionsLoading');
+            const tbody = document.getElementById('subscriptionsTableBody');
+
+            loading.style.display = 'block';
+            tbody.innerHTML = '';
+
+            try {
+                const url = status ? `/api/admin/subscriptions?status=${status}&limit=1000` : '/api/admin/subscriptions?limit=1000';
+                const response = await fetch(url, {
+                    credentials: 'include'
+                });
+
+                if (!response.ok) throw new Error('Erro ao carregar assinaturas');
+
+                const data = await response.json();
+                const subscriptions = data.subscriptions;
+
+                subscriptions.forEach(sub => {
+                    const row = document.createElement('tr');
+                    
+                    const statusBadge = getSubscriptionStatusBadge(sub.status, sub.end_date);
+
+                    row.innerHTML = `
+                        <td>${sub.id}</td>
+                        <td>${sub.full_name || '-'}</td>
+                        <td>${sub.email}</td>
+                        <td>${statusBadge}</td>
+                        <td>${formatDate(sub.start_date)}</td>
+                        <td>${formatDate(sub.end_date)}</td>
+                        <td>
+                            ${sub.status !== 'cancelled' ?
+                                `<button class="btn btn-primary btn-action me-1" onclick="openRenewModal(${sub.id}, '${sub.email}')">
+                                    <i class="bi bi-arrow-repeat"></i> Renovar
+                                </button>
+                                <button class="btn btn-danger btn-action" onclick="openCancelModal(${sub.id})">
+                                    <i class="bi bi-x-circle"></i> Cancelar
+                                </button>` :
+                                '<span class="text-muted">Cancelada</span>'
+                            }
+                        </td>
+                    `;
+
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Erro ao carregar assinaturas:', error);
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center text-danger">Erro ao carregar assinaturas</td></tr>';
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        // Funções auxiliares
+        function getSubscriptionStatusBadge(status, endDate) {
+            if (!status) return '<span class="badge bg-secondary">Sem assinatura</span>';
+            
+            const now = new Date();
+            const end = new Date(endDate);
+            
+            if (status === 'active' && end > now) {
+                return '<span class="badge badge-active">Ativa</span>';
+            } else if (status === 'active' && end <= now) {
+                return '<span class="badge badge-expired">Expirada</span>';
+            } else if (status === 'expired') {
+                return '<span class="badge badge-expired">Expirada</span>';
+            } else if (status === 'cancelled') {
+                return '<span class="badge badge-cancelled">Cancelada</span>';
+            }
+            
+            return `<span class="badge bg-secondary">${status}</span>`;
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('pt-BR') + ' ' + date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Ações
+        function refreshUsers() {
+            loadUsers();
+            loadStats();
+        }
+
+        function refreshSubscriptions() {
+            const status = document.getElementById('statusFilter').value;
+            loadSubscriptions(status);
+            loadStats();
+        }
+
+        function filterSubscriptions() {
+            loadSubscriptions(document.getElementById('statusFilter').value);
+        }
+
+        async function checkExpiredSubscriptions() {
+            if (!confirm('Deseja verificar e atualizar assinaturas expiradas?')) return;
+
+            try {
+                const response = await fetch('/api/admin/subscriptions/check-expired', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+
+                if (!response.ok) throw new Error('Erro ao verificar assinaturas');
+
+                const data = await response.json();
+                alert(data.message);
+                
+                refreshUsers();
+                refreshSubscriptions();
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao verificar assinaturas expiradas');
+            }
+        }
+
+        // Modals
+        function openCreateModal(userId, email, fullName) {
+            document.getElementById('createSubUserId').value = userId;
+            document.getElementById('createSubUserInfo').value = `${fullName} (${email})`;
+            document.getElementById('createSubDuration').value = 30;
+            document.getElementById('createSubAutoRenew').checked = false;
+            createSubscriptionModalInstance.show();
+        }
+
+        async function submitCreateSubscription() {
+            const userId = document.getElementById('createSubUserId').value;
+            const durationDays = parseInt(document.getElementById('createSubDuration').value);
+            const autoRenew = document.getElementById('createSubAutoRenew').checked;
+
+            try {
+                const response = await fetch('/api/admin/subscriptions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ userId: parseInt(userId), durationDays, autoRenew })
+                });
+
+                if (!response.ok) throw new Error('Erro ao criar assinatura');
+
+                const data = await response.json();
+                alert(data.message);
+                
+                createSubscriptionModalInstance.hide();
+                refreshUsers();
+                refreshSubscriptions();
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao criar assinatura');
+            }
+        }
+
+        function openRenewModal(subId, email) {
+            document.getElementById('renewSubId').value = subId;
+            document.getElementById('renewSubInfo').value = `#${subId} - ${email}`;
+            document.getElementById('renewSubDuration').value = 30;
+            renewSubscriptionModalInstance.show();
+        }
+
+        async function submitRenewSubscription() {
+            const subId = document.getElementById('renewSubId').value;
+            const durationDays = parseInt(document.getElementById('renewSubDuration').value);
+
+            try {
+                const response = await fetch(`/api/admin/subscriptions/${subId}/renew`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ durationDays })
+                });
+
+                if (!response.ok) throw new Error('Erro ao renovar assinatura');
+
+                const data = await response.json();
+                alert(data.message);
+                
+                renewSubscriptionModalInstance.hide();
+                refreshUsers();
+                refreshSubscriptions();
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao renovar assinatura');
+            }
+        }
+
+        function openCancelModal(subId) {
+            document.getElementById('cancelSubId').value = subId;
+            document.getElementById('cancelSubNotes').value = '';
+            cancelSubscriptionModalInstance.show();
+        }
+
+        function openDeleteUserModal(userId, email) {
+            document.getElementById('deleteUserId').value = userId;
+            document.getElementById('deleteUserEmail').textContent = email;
+            deleteUserModalInstance.show();
+        }
+
+        async function submitCancelSubscription() {
+            const subId = document.getElementById('cancelSubId').value;
+            const notes = document.getElementById('cancelSubNotes').value;
+
+            try {
+                const response = await fetch(`/api/admin/subscriptions/${subId}/cancel`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ notes })
+                });
+
+                if (!response.ok) throw new Error('Erro ao cancelar assinatura');
+
+                const data = await response.json();
+                alert(data.message);
+                
+                cancelSubscriptionModalInstance.hide();
+                refreshUsers();
+                refreshSubscriptions();
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao cancelar assinatura');
+            }
+        }
+
+        async function submitDeleteUser() {
+            const userId = document.getElementById('deleteUserId').value;
+
+            try {
+                const response = await fetch(`/api/admin/users/${userId}`, {
+                    method: 'DELETE',
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Erro ao excluir usuário');
+                }
+
+                alert(data.message);
+                
+                deleteUserModalInstance.hide();
+                refreshUsers();
+                refreshSubscriptions();
+            } catch (error) {
+                console.error('Erro:', error);
+                alert(error.message);
+            }
+        }
+
+        async function makeAdmin(userId) {
+            if (!confirm('Deseja tornar este usuário um administrador?')) return;
+
+            try {
+                const response = await fetch(`/api/admin/users/${userId}/make-admin`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+
+                if (!response.ok) throw new Error('Erro ao promover usuário');
+
+                const data = await response.json();
+                alert(data.message);
+                refreshUsers();
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao promover usuário');
+            }
+        }
+
+        async function removeAdmin(userId) {
+            if (!confirm('Deseja remover as permissões de administrador deste usuário?')) return;
+
+            try {
+                const response = await fetch(`/api/admin/users/${userId}/remove-admin`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+
+                if (!response.ok) throw new Error('Erro ao remover permissões');
+
+                const data = await response.json();
+                alert(data.message);
+                refreshUsers();
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao remover permissões');
+            }
+        }
+
+        function logout() {
+            fetch('/api/auth/logout', {
+                method: 'POST',
+                credentials: 'include'
+            }).then(() => {
+                window.location.href = '/login.html';
+            });
+        }
+
+        // Carregar assinaturas quando a tab for ativada
+        document.getElementById('subscriptions-tab').addEventListener('shown.bs.tab', () => {
+            loadSubscriptions();
+        });
+    </script>
+</body>
+</html>

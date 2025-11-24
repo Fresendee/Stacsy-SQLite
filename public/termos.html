@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termos de Serviço | Stacsy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #0a0a0a;
+            border-bottom: 1px solid #1a1a2e;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #e0e0e0;
+            text-decoration: none;
+        }
+
+        .logo-text {
+            background: linear-gradient(90deg, #ff6b6b 0%, #ff6b6b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, #00ff88, #00ccff);
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #0a0a0a;
+            font-size: 0.9rem;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .page-container {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #5b6fff 0%, #00ccff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header .last-updated {
+            color: #808080;
+            font-size: 0.95rem;
+        }
+
+        .content-section {
+            margin-bottom: 3rem;
+        }
+
+        .content-section h2 {
+            font-size: 1.8rem;
+            color: #e0e0e0;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #5b6fff;
+            display: inline-block;
+        }
+
+        .content-section p {
+            color: #a0a0a0;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .content-section ul {
+            color: #a0a0a0;
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section ul li {
+            margin-bottom: 0.75rem;
+            line-height: 1.8;
+        }
+
+        .content-section a {
+            color: #5b6fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .content-section a:hover {
+            color: #00ff88;
+            text-decoration: underline;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(91, 111, 255, 0.1) 0%, rgba(0, 204, 255, 0.05) 100%);
+            border-left: 4px solid #5b6fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+        }
+
+        footer {
+            background: #0a0a0a;
+            border-top: 1px solid #1a1a2e;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #ffffff;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section ul li a {
+            color: #a0a0a0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #5b6fff;
+        }
+
+        .footer-section p {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo-icon {
+            background: linear-gradient(135deg, #00ff88, #00ccff);
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #0a0a0a;
+            font-size: 0.9rem;
+        }
+
+        .footer-logo-text {
+            color: #ff9966;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .footer-divider {
+            border-top: 1px solid #1a1a2e;
+            padding-top: 2rem;
+            margin-top: 2rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            color: #808080;
+            font-size: 0.85rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            color: #a0a0a0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 1.2rem;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .footer-social a:hover {
+            color: #5b6fff;
+        }
+
+        .footer-social svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .page-container {
+                margin: 2rem auto;
+            }
+
+            .content-section h2 {
+                font-size: 1.4rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo-icon">S</div>
+            <span class="logo-text">Stacsy</span>
+        </a>
+        <div class="header-right">
+            <a href="index.html" style="color: #a0a0a0; text-decoration: none; transition: color 0.3s ease;" onmouseover="this.style.color='#5b6fff'" onmouseout="this.style.color='#a0a0a0'">Voltar</a>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>Termos de Serviço</h1>
+            <p class="last-updated">Última atualização: 14 de novembro de 2025</p>
+        </div>
+
+        <div class="content-section">
+            <h2>1. Aceitação dos Termos</h2>
+            <p>Ao acessar e usar o Stacsy ("nós", "nosso" ou "a plataforma"), você concorda em cumprir e estar vinculado a estes Termos de Serviço. Se você não concordar com estes termos, não deverá usar nossos serviços.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>2. Descrição do Serviço</h2>
+            <p>O Stacsy é um marketplace que facilita o compartilhamento de assinaturas de serviços digitais (como streaming, software, ferramentas de produtividade, etc.). Atuamos como intermediários, conectando proprietários de contas ou revendedores com usuários que desejam adquirir acesso a essas assinaturas por um preço reduzido.</p>
+            <div class="highlight-box">
+                <p><strong>Importante:</strong> Stacsy não é o provedor final dos serviços, mas um intermediário. Não somos responsáveis por alterações ou interrupções feitas pelo provedor original.</p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>3. Uso da Plataforma</h2>
+            <p>Você concorda em usar a plataforma apenas para fins legais e de acordo com estes termos. Você é responsável por manter a confidencialidade das informações de acesso recebidas e por todas as atividades que ocorram sob sua vaga na assinatura.</p>
+            <ul>
+                <li><strong>Proibido:</strong> Compartilhar as credenciais de acesso com terceiros.</li>
+                <li><strong>Proibido:</strong> Alterar informações da conta compartilhada (como e-mail ou senha).</li>
+                <li><strong>Proibido:</strong> Usar a conta para fins comerciais ou ilegais.</li>
+                <li><strong>Consequência:</strong> O uso indevido da conta pode resultar na suspensão imediata do seu acesso sem reembolso.</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>4. Pagamentos e Assinaturas</h2>
+            <p>Os pagamentos são processados através de gateways de pagamento seguros. Os preços são exibidos na página de cada produto e podem variar. As assinaturas são pré-pagas para o período selecionado (mensal, trimestral, anual, etc.).</p>
+            <p>Você concorda que todos os dados de pagamento fornecidos são precisos e autorizados por você. Stacsy não armazena dados de cartão de crédito, sendo responsabilidade do gateway de pagamento.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>5. Cancelamento e Reembolso</h2>
+            <p>Oferecemos uma política de reembolso proporcional caso o serviço se torne inacessível por nossa culpa e não consigamos fornecer uma alternativa em tempo hábil. Para solicitar um cancelamento ou reembolso, entre em contato com nosso suporte.</p>
+            <ul>
+                <li>Análise de reembolso: até 7 dias úteis</li>
+                <li>Processamento de reembolso: até 14 dias úteis após aprovação</li>
+                <li>Reembolsos são creditados no método de pagamento original</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>6. Garantia e Suporte</h2>
+            <p>Garantimos o funcionamento do acesso durante todo o período contratado. Se você encontrar qualquer problema, nossa equipe de suporte está disponível para ajudar.</p>
+            <ul>
+                <li>Tempo de resposta: até 24 horas úteis</li>
+                <li>Disponibilidade: segunda a sexta-feira, 9h às 18h (horário de Brasília)</li>
+                <li>Canais: E-mail (suporte@stacsy.com) e formulário de contato</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>7. Limitação de Responsabilidade</h2>
+            <p>O Stacsy não é o provedor final dos serviços de assinatura, mas um intermediário. Nossa responsabilidade se limita a garantir o acesso à assinatura conforme contratado. Não nos responsabilizamos por:</p>
+            <ul>
+                <li>Interrupções ou alterações no serviço feitas pelo provedor final</li>
+                <li>Perda de dados ou conteúdo do usuário</li>
+                <li>Danos indiretos ou consequentes</li>
+                <li>Problemas de conectividade de internet</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>8. Privacidade e Dados Pessoais</h2>
+            <p>Tratamos seus dados pessoais com confidencialidade e segurança. Seus dados são utilizados apenas para:</p>
+            <ul>
+                <li>Processar sua assinatura e pagamento</li>
+                <li>Fornecer suporte ao cliente</li>
+                <li>Melhorar nossos serviços</li>
+                <li>Cumprir obrigações legais</li>
+            </ul>
+            <p>Não compartilhamos seus dados com terceiros sem consentimento, exceto quando exigido por lei.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>9. Alterações nos Termos</h2>
+            <p>Podemos revisar e atualizar estes Termos de Serviço de tempos em tempos. Todas as alterações são efetivas imediatamente quando as publicamos. Seu uso continuado da plataforma após a publicação dos termos revisados significa que você aceita e concorda com as alterações.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>10. Disposições Gerais</h2>
+            <p>Estes Termos de Serviço constituem o acordo completo entre você e Stacsy. Se qualquer disposição for considerada inválida, as demais permanecerão em vigor. Você não pode transferir seus direitos sob estes termos sem consentimento prévio.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>11. Contato</h2>
+            <p>Se você tiver alguma dúvida sobre estes Termos de Serviço, entre em contato conosco através da nossa <a href="contact.html">página de contato</a> ou envie um e-mail para legal@stacsy.com.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">S</div>
+                    <span class="footer-logo-text">Stacsy</span>
+                </div>
+                <p>Marketplace de assinaturas premium com os melhores preços do mercado. Acesso a serviços premium compartilhados por uma fração do preço.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="index.html">Produtos</a></li>
+                    <li><a href="#">Categorias</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Suporte</h3>
+                <ul>
+                    <li><a href="contact.html">Contato</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="termos.html">Termos de Serviço</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Redes Sociais</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-divider">
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    © 2025 Stacsy Marketplace. Todos os direitos reservados.
+                </div>
+                <div class="footer-social">
+                    <a href="#" title="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.04c-5.5 0-9.96 4.46-9.96 9.96 0 5.01 3.66 9.17 8.44 9.88v-6.98h-2.53v-2.9h2.53v-2.19c0-2.5 1.52-3.87 3.75-3.87 1.06 0 2.07.19 2.35.27v2.71h-1.61c-1.26 0-1.51.6-1.51 1.48v1.9h3.01l-.4 2.9h-2.61v6.98c4.78-.71 8.44-4.87 8.44-9.88 0-5.5-4.46-9.96-9.96-9.96z"/></svg>
+                    </a>
+                    <a href="#" title="Twitter">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 5.54c-.77.34-1.6.56-2.47.66.89-.53 1.57-1.37 1.89-2.37-.83.49-1.75.85-2.72 1.04-1.6-.7-3.46-.7-5.06 0-1.78.78-2.93 2.5-2.93 4.4v.46c-3.85-.19-7.27-2.04-9.56-4.85-.4.69-.63 1.5-.63 2.37 0 1.62.82 3.05 2.07 3.89-.76-.02-1.47-.23-2.09-.58v.06c0 2.2 1.56 4.03 3.63 4.44-.38.1-.78.15-1.19.15-.29 0-.57-.03-.84-.08.58 1.8 2.27 3.1 4.27 3.14-1.55 1.22-3.5 1.95-5.64 1.95-.37 0-.73-.02-1.09-.06 2.01 1.29 4.39 2.04 6.96 2.04 8.35 0 12.92-6.92 12.92-12.92 0-.19-.01-.38-.01-.57.89-.64 1.66-1.44 2.27-2.35z"/></svg>
+                    </a>
+                    <a href="#" title="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.057-1.645.069-4.849.069-3.204 0-3.584-.012-4.849-.069-3.259-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.322a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

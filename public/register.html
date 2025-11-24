@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Conta - Stacsy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilo de fundo com gradiente e efeito sutil */
+        body {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        /* Estilo do container principal */
+        .auth-container {
+            max-width: 450px;
+            width: 100%;
+            background: #1f2937;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid #374151;
+            padding: 2.5rem;
+            animation: fadeIn 0.5s ease-out;
+        }
+        /* Animação de entrada */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Estilo de foco para inputs */
+        input:focus {
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.5) !important;
+        }
+        /* Estilo para mensagens de erro/sucesso */
+        .message.error {
+            background-color: #fee2e2;
+            color: #ef4444;
+            border: 1px solid #fca5a5;
+        }
+        .message.success {
+            background-color: #d1fae5;
+            color: #10b981;
+            border: 1px solid #a7f3d0;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const API_BASE = '/api/auth';
+
+        function RegisterApp() {
+            const [email, setEmail] = useState('');
+            const [password, setPassword] = useState('');
+            const [fullName, setFullName] = useState('');
+            const [message, setMessage] = useState({ type: '', text: '' });
+            const [loading, setLoading] = useState(false);
+
+            const handleRegister = async (e) => {
+                e.preventDefault();
+                setMessage({ type: '', text: '' });
+                setLoading(true);
+
+                try {
+                    const res = await fetch(`${API_BASE}/register`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password, fullName })
+                    });
+                    const data = await res.json();
+
+                    if (res.ok) {
+                        if (data.redirect) {
+                            window.location.href = data.redirect;
+                            return;
+                        }
+                        setMessage({ type: 'success', text: 'Conta criada e login realizado com sucesso! Redirecionando...' });
+                        setTimeout(() => {
+                            window.location.href = '/';
+                        }, 1500);
+                    } else {
+                        setMessage({ type: 'error', text: data.error || 'Erro desconhecido ao criar conta.' });
+                    }
+                } catch (err) {
+                    setMessage({ type: 'error', text: 'Erro de conexão com o servidor.' });
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            return (
+                <div className="auth-container">
+                    <h1 className="text-3xl font-bold text-center text-white mb-6">
+                        <i className="fas fa-user-plus mr-2 text-indigo-400"></i> Criar Nova Conta
+                    </h1>
+                    
+                    {message.text && <div className={`message p-3 rounded-lg text-sm mb-4 ${message.type}`}>{message.text}</div>}
+
+                    <form onSubmit={handleRegister} className="space-y-4">
+                        <div>
+                            <label htmlFor="register-fullname" className="block text-sm font-medium text-gray-300 mb-1">Nome Completo</label>
+                            <input 
+                                type="text" 
+                                id="register-fullname" 
+                                value={fullName} 
+                                onChange={(e) => setFullName(e.target.value)} 
+                                required 
+                                className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                placeholder="Seu Nome Completo"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="register-email" className="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                            <input 
+                                type="email" 
+                                id="register-email" 
+                                value={email} 
+                                onChange={(e) => setEmail(e.target.value)} 
+                                required 
+                                className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                placeholder="seu.email@exemplo.com"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="register-password" className="block text-sm font-medium text-gray-300 mb-1">Senha</label>
+                            <input 
+                                type="password" 
+                                id="register-password" 
+                                value={password} 
+                                onChange={(e) => setPassword(e.target.value)} 
+                                required 
+                                className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                placeholder="••••••••"
+                            />
+                        </div>
+                        <button type="submit" className="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300 shadow-lg mt-6" disabled={loading}>
+                            {loading ? (
+                                <i className="fas fa-spinner fa-spin mr-2"></i>
+                            ) : (
+                                <i className="fas fa-user-plus mr-2"></i>
+                            )}
+                            {loading ? 'Criando Conta...' : 'Criar Conta'}
+                        </button>
+                    </form>
+
+                    <a href="login.html" className="block text-center mt-6 text-sm text-gray-400 hover:text-indigo-400 transition">
+                        ← Já tem uma conta? Faça Login
+                    </a>
+                    <a href="index.html" className="block text-center mt-2 text-sm text-gray-400 hover:text-indigo-400 transition">
+                        ← Voltar para a Loja
+                    </a>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<RegisterApp />, document.getElementById('root'));
+    </script>
+</body>
+</html>

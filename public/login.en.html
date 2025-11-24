@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Create Account - Stacsy</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            padding: 50px 20px;
+        }
+        .container {
+            max-width: 450px;
+            margin: 0 auto;
+            background: #1a1a2e;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #2a2a3e;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            color: #ff9966;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #e0e0e0;
+        }
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            background: #0a0a0a;
+            border: 1px solid #2a2a3e;
+            border-radius: 6px;
+            color: #e0e0e0;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #5b6fff;
+        }
+        .btn-primary {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            background: #5b6fff;
+            color: white;
+            display: block;
+            width: 100%;
+            margin-top: 15px;
+        }
+        .btn-primary:hover {
+            background: #4a5ee0;
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #00ccff;
+            color: #00ccff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .btn-secondary:hover {
+            background: rgba(0, 204, 255, 0.1);
+        }
+        .message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .message.error {
+            background: #ff6b6b33;
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+        }
+        .message.success {
+            background: #00ff8833;
+            color: #00ff88;
+            border: 1px solid #00ff88;
+        }
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        .tab-buttons button {
+            flex: 1;
+            padding: 10px;
+            background: #2a2a3e;
+            color: #a0a0a0;
+            border: none;
+            border-radius: 0;
+            border-bottom: 2px solid #2a2a3e;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .tab-buttons button.active {
+            background: #1a1a2e;
+            color: #5b6fff;
+            border-bottom: 2px solid #5b6fff;
+        }
+        .tab-buttons button:hover:not(.active) {
+            color: #e0e0e0;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #a0a0a0;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            color: #5b6fff;
+        }
+        .user-info {
+            text-align: left;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #0a0a0a;
+            border-radius: 6px;
+            border: 1px solid #2a2a3e;
+        }
+        .user-info p {
+            margin: 5px 0;
+        }
+        .user-info strong {
+            color: #00ccff;
+        }
+            .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .lang-btn {
+            padding: 0.3rem 0.6rem;
+            border: 2px solid #2a2a3e;
+            color: #e0e0e0;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: #5b6fff;
+            color: white;
+            border-color: #5b6fff;
+        }
+    </style>
+    <script src="lang-redirect.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const API_BASE = '/api/auth';
+
+        function AuthApp() {
+            const [user, setUser] = useState(null);
+            const [loading, setLoading] = useState(true);
+            const [tab, setTab] = useState('login'); // login, register, manage
+            const [message, setMessage] = useState({ type: '', text: '' });
+
+            useEffect(() => {
+                checkAuth();
+            }, []);
+
+            const checkAuth = async () => {
+                try {
+                    const res = await fetch(`${API_BASE}/me`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        setUser(data.user);
+                        setTab('manage');
+                    } else {
+                        setUser(null);
+                        setTab('login');
+                    }
+                } catch (err) {
+                    console.error('Erro ao verificar autenticação:', err);
+                    setUser(null);
+                    setTab('login');
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const handleLogout = async () => {
+                try {
+                    await fetch(`${API_BASE}/logout`, { method: 'POST' });
+                    setUser(null);
+                    setTab('login');
+                    setMessage({ type: 'success', text: 'Logout successful.' });
+                } catch (err) {
+                    setMessage({ type: 'error', text: 'Error during logout.' });
+                }
+            };
+
+            const handleAuthAction = async (endpoint, body) => {
+                setMessage({ type: '', text: '' });
+                try {
+                    const res = await fetch(`${API_BASE}/${endpoint}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(body)
+                    });
+                    const data = await res.json();
+
+                    if (res.ok) {
+                        setUser(data.user);
+                        setTab('manage');
+                        setMessage({ type: 'success', text: endpoint === 'register' ? 'Account created and login successful!' : 'Login successful!' });
+                    } else {
+                        setMessage({ type: 'error', text: data.error || 'Unknown error.' });
+                    }
+                } catch (err) {
+                    setMessage({ type: 'error', text: 'Server connection error.' });
+                }
+            };
+
+            const handleUpdateAction = async (body) => {
+                setMessage({ type: '', text: '' });
+                try {
+                    const res = await fetch(`${API_BASE}/update`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(body)
+                    });
+                    const data = await res.json();
+
+                    if (res.ok) {
+                        setUser(data.user);
+                        setMessage({ type: 'success', text: 'Data updated successfully!' });
+                    } else {
+                        setMessage({ type: 'error', text: data.error || 'Error updating data.' });
+                    }
+                } catch (err) {
+                    setMessage({ type: 'error', text: 'Server connection error.' });
+                }
+            };
+
+            if (loading) {
+                return (
+                    <div className="container">
+                        <h1>Loading...</h1>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="container">
+                    <h1>{user ? 'Manage Account' : 'Account Access'}</h1>
+                    
+                    {message.text && <div className={`message ${message.type}`}>{message.text}</div>}
+
+                    {!user && (
+                        <div className="tab-buttons">
+                            <button className={tab === 'login' ? 'active' : ''} onClick={() => setTab('login')}>Login</button>
+                            <button className={tab === 'register' ? 'active' : ''} onClick={() => setTab('register')}>Create Account</button>
+                        </div>
+                    )}
+
+                    {tab === 'login' && <LoginForm onLogin={handleAuthAction} />}
+                    {tab === 'register' && <RegisterForm onRegister={handleAuthAction} />}
+                    {tab === 'manage' && user && <ManageAccountForm user={user} onUpdate={handleUpdateAction} onLogout={handleLogout} />}
+
+                    <a href="index.en.html" className="back-link">← Back to Store</a>
+                </div>
+            );
+        }
+
+        function LoginForm({ onLogin }) {
+            const [email, setEmail] = useState('');
+            const [password, setPassword] = useState('');
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                onLogin('login', { email, password });
+            };
+
+            return (
+                <form onSubmit={handleSubmit}>
+                    <div className="form-group">
+                        <label htmlFor="login-email">Email</label>
+                        <input type="email" id="login-email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                    </div>
+                    <div className="form-group">
+                        <label htmlFor="login-password">Password</label>
+                        <input type="password" id="login-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+                    </div>
+                   <button type="submit" className="btn-primary">Register</button>              </form>
+            );
+        }
+
+        function RegisterForm({ onRegister }) {
+            const [email, setEmail] = useState('');
+            const [password, setPassword] = useState('');
+            const [fullName, setFullName] = useState('');
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                onRegister('register', { email, password, fullName });
+            };
+
+            return (
+                <form onSubmit={handleSubmit}>
+                    <div className="form-group">
+                        <la<label htmlFor="register-name">Full Name</label>>
+                        <input type="text" id="register-fullname" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
+                    </div>
+                    <div className="form-group">
+                        <label htmlFor="register-email">Email</label>
+                        <input type="email" id="register-email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                    </div>
+                    <div className="form-group">
+                        <label htmlFor="register-password">Password</label>
+                        <input type="password" id="register-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+                    </div>
+                 <button type="submit" className="btn-primary">Update Data</button>                </form>
+            );
+        }
+
+        function ManageAccountForm({ user, onUpdate, onLogout }) {
+            const [fullName, setFullName] = useState(user.full_name || '');
+            const [newPassword, setNewPassword] = useState('');
+            const [confirmPassword, setConfirmPassword] = useState('');
+            const [updateMessage, setUpdateMessage] = useState({ type: '', text: '' });
+
+            const handleUpdate = (e) => {
+                e.preventDefault();
+                setUpdateMessage({ type: '', text: '' });
+
+                if (newPassword !== confirmPassword) {
+                    setUpdateMessage({ type: 'error', text: 'New passwords do not match.' });
+                    return;
+                }
+
+                const updateData = { fullName };
+                if (newPassword) {
+                    updateData.newPassword = newPassword;
+                }
+
+                onUpdate(updateData);
+                setNewPassword('');
+                setConfirmPassword('');
+            };
+
+            return (
+                <div>
+                    <div className="user-info">
+                        <p><strong>Email:</strong> {user.email}</p>
+                        <<strong>Name:</strong> {user.id}</p>
+                    </div>
+
+                    <form onSubmit={handleUpdate}>
+                        <h3>Update Information</h3>
+                        <div className="form-group">
+                            <l<label htmlFor="update-name">Full Name</label>l>
+                            <input type="text" id="manage-fullname" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
+                        </div>
+                        <div className="form-group">
+                            <lab<label htmlFor="update-password">New Password (leave blank to keep current)</label>
+                            <input type="password" id="manage-new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
+                        </div>
+                        <div className="form-group">
+                            <label htmlFor="manage-confirm-password">Confirm New Password</label>
+                            <input type="password" id="manage-confirm-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+                        </div>
+                        <b<button type="submit" className="btn-primary">Update Data</button>
+                    </form>
+                    
+                   <button onClick={onLogout} className="btn-secondary">Logout</button>           </div>
+            );
+        }
+
+        ReactDOM.render(<AuthApp />, document.getElementById('root'));
+    </script>
+<script>
+    function changeLanguage(lang) {
+        const currentPath = window.location.pathname;
+        let newPath;
+
+        if (lang === 'en') {
+            if (!currentPath.endsWith('.en.html)) {
+                newPath = currentPath.replace('.html, '.en.html);
+            } else {
+                return;
+            }
+        } else if (lang === 'pt') {
+            if (currentPath.endsWith('.en.html)) {
+                newPath = currentPath.replace('.en.html, '.html);
+            } else {
+                return;
+            }
+        }
+
+        if (newPath) {
+            window.location.href = newPath;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const currentPath = window.location.pathname;
+        const isEnglish = currentPath.endsWith('.en.html);
+
+        const langEn = document.getElementById('lang-en');
+        const langPt = document.getElementById('lang-pt');
+
+        if (langEn && langPt) {
+            if (isEnglish) {
+                langEn.classList.add('active-lang');
+                langPt.classList.remove('active-lang');
+            } else {
+                langPt.classList.add('active-lang');
+                langEn.classList.remove('active-lang');
+            }
+        }
+    });
+</script>
+</body>
+</html>

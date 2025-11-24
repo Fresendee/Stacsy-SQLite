@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Produtos - Stacsy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #111827;
+            color: #f9fafb;
+        }
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .message.error {
+            background-color: #fee2e2;
+            color: #ef4444;
+            border: 1px solid #fca5a5;
+        }
+        .message.success {
+            background-color: #d1fae5;
+            color: #10b981;
+            border: 1px solid #a7f3d0;
+        }
+        .product-card {
+            background-color: #1f2937;
+            border: 1px solid #374151;
+        }
+        input[type="text"], input[type="number"], textarea {
+            background-color: #374151;
+            border: 1px solid #4b5563;
+            color: #f9fafb;
+        }
+        input:focus, textarea:focus {
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 1px #6366f1 !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const API_BASE = '/api';
+
+        function AdminProductsApp() {
+            const [products, setProducts] = useState([]);
+            const [filteredProducts, setFilteredProducts] = useState([]);
+            const [categories, setCategories] = useState([]);
+            const [loading, setLoading] = useState(true);
+            const [message, setMessage] = useState({ type: '', text: '' });
+            const [editingProduct, setEditingProduct] = useState(null);
+            const [isCreating, setIsCreating] = useState(false);
+            const [searchTerm, setSearchTerm] = useState('');
+
+            useEffect(() => {
+                fetchData();
+            }, []);
+
+            useEffect(() => {
+                const lowerCaseSearch = searchTerm.toLowerCase();
+                const filtered = products.filter(p => 
+                    p.name.toLowerCase().includes(lowerCaseSearch) ||
+                    p.category.toLowerCase().includes(lowerCaseSearch) ||
+                    p.description.toLowerCase().includes(lowerCaseSearch)
+                );
+                setFilteredProducts(filtered);
+            }, [searchTerm, products]);
+
+            const fetchData = async () => {
+                setLoading(true);
+                try {
+                    // Busca produtos
+                    const productsRes = await fetch(`${API_BASE}/products`);
+                    if (!productsRes.ok) {
+                        throw new Error('Falha ao carregar produtos.');
+                    }
+                    const productsData = await productsRes.json();
+                    
+                    // Busca categorias
+                    const categoriesRes = await fetch(`${API_BASE}/categories`);
+                    if (!categoriesRes.ok) {
+                        throw new Error('Falha ao carregar categorias.');
+                    }
+                    const categoriesData = await categoriesRes.json();
+                    
+                    // Adiciona um campo 'featuresArray' para facilitar a edição
+                    const productsWithFeatures = productsData.map(p => ({
+                        ...p,
+                        featuresArray: p.features ? JSON.parse(p.features) : []
+                    }));
+                    
+                    setProducts(productsWithFeatures);
+                    setCategories(categoriesData);
+                } catch (err) {
+                    setMessage({ type: 'error', text: err.message || 'Erro ao buscar dados.' });
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const handleEdit = (product) => {
+                setEditingProduct(product);
+                setIsCreating(false);
+                setMessage({ type: '', text: '' });
+            };
+
+            const handleCreate = () => {
+                // Produto inicial vazio para o formulário de criação
+                const newProduct = {
+                    id: null,
+                    name: '',
+                    price: '0.00',
+                    category: categories[0] || '',
+                    description: '',
+                    featuresArray: [],
+                    image_url: '',
+                    image_url_2: '',
+                    image_url_3: '',
+                };
+                setEditingProduct(newProduct);
+                setIsCreating(true);
+                setMessage({ type: '', text: '' });
+            };
+
+            const handleCancel = () => {
+                setEditingProduct(null);
+                setIsCreating(false);
+            };
+
+            const handleSave = async (updatedProduct) => {
+                setMessage({ type: '', text: '' });
+                setLoading(true);
+
+                const method = isCreating ? 'POST' : 'PUT';
+                const url = isCreating ? `${API_BASE}/products` : `${API_BASE}/products/${updatedProduct.id}`;
+
+                try {
+                    const productToSend = {
+                        name: updatedProduct.name,
+                        price: parseFloat(updatedProduct.price),
+                        category: updatedProduct.category,
+                        description: updatedProduct.description,
+                        features: updatedProduct.featuresArray,
+                        image_url: updatedProduct.image_url,
+                        image_url_2: updatedProduct.image_url_2,
+                        image_url_3: updatedProduct.image_url_3,
+                    };
+
+                    const res = await fetch(url, {
+                        method: method,
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(productToSend)
+                    });
+
+                    const data = await res.json();
+
+                    if (res.ok) {
+                        setMessage({ type: 'success', text: data.message });
+                        setEditingProduct(null);
+                        setIsCreating(false);
+                        fetchData(); // Recarrega a lista
+                    } else {
+                        setMessage({ type: 'error', text: data.error || `Erro ao ${isCreating ? 'criar' : 'salvar'} produto.` });
+                    }
+                } catch (err) {
+                    setMessage({ type: 'error', text: 'Erro de conexão com o servidor.' });
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+
+
+            if (loading && products.length === 0) {
+                return (
+                    <div className="admin-container text-center pt-20">
+                        <i className="fas fa-spinner fa-spin text-5xl text-indigo-400"></i>
+                        <h1 className="text-2xl mt-4">Carregando Produtos...</h1>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="admin-container">
+                    <div className="flex justify-between items-center mb-8">
+                        <h1 className="text-4xl font-bold text-white">Administração de Produtos</h1>
+                        <div className="flex space-x-4">
+                            <button 
+                                onClick={handleCreate}
+                                className="bg-green-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-green-700 transition duration-300"
+                            >
+                                <i className="fas fa-plus-circle mr-2"></i> Novo Produto
+                            </button>
+                            <a href="admin.html" className="text-indigo-400 hover:text-indigo-300 transition py-2">
+                                ← Voltar para o Painel Admin
+                            </a>
+                        </div>
+                    </div>
+
+                    {message.text && <div className={`message p-3 rounded-lg text-sm mb-4 ${message.type}`}>{message.text}</div>}
+
+                    {editingProduct ? (
+                        <EditProductForm 
+                            product={editingProduct} 
+                            categories={categories}
+                            onSave={handleSave} 
+                            onCancel={handleCancel} 
+                            loading={loading}
+                            isCreating={isCreating}
+                        />
+                    ) : (
+                        <>
+                            <div className="mb-6">
+                                <input
+                                    type="text"
+                                    placeholder="Buscar por nome, categoria ou descrição..."
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    className="w-full px-4 py-2 rounded-lg text-gray-900 bg-white border border-gray-300 focus:ring-indigo-500 focus:border-indigo-500"
+                                />
+                            </div>
+                            <ProductList products={filteredProducts} onEdit={handleEdit} />
+                        </>
+                    )}
+                </div>
+            );
+        }
+
+        function ProductList({ products, onEdit }) {
+            return (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {products.map(product => (
+                        <div key={product.id} className="product-card p-6 rounded-lg shadow-xl">
+                            <h2 className="text-xl font-semibold mb-2 text-indigo-400">{product.name}</h2>
+                            <p className="text-gray-400 mb-4 text-sm">ID: {product.id} | Categoria: {product.category}</p>
+                            <p className="text-2xl font-bold mb-4">R$ {product.price.toFixed(2)}</p>
+                            <button 
+                                onClick={() => onEdit(product)}
+                                className="w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300"
+                            >
+                                <i className="fas fa-edit mr-2"></i> Editar
+                            </button>
+                        </div>
+                    ))}
+                </div>
+            );
+        }
+
+        function EditProductForm({ product, categories, onSave, onCancel, loading, isCreating }) {
+            const [formData, setFormData] = useState({
+                ...product,
+                price: product.price.toString(), // Converte para string para o input
+                featuresArray: product.featuresArray.join('\n') // Converte array para string com quebras de linha
+            });
+
+            const handleChange = (e) => {
+                const { name, value } = e.target;
+                setFormData(prev => ({ ...prev, [name]: value }));
+            };
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                
+                // Prepara os dados para salvar
+                let finalCategory = formData.category;
+                if (formData.category === '__NEW_CATEGORY__') {
+                    finalCategory = formData.newCategory;
+                }
+
+                const productToSave = {
+                    ...formData,
+                    category: finalCategory,
+                    featuresArray: formData.featuresArray.split('\n').map(f => f.trim()).filter(f => f.length > 0),
+                };
+
+                onSave(productToSave);
+            };
+
+            return (
+                <form onSubmit={handleSubmit} className="product-card p-8 rounded-lg shadow-xl space-y-6">
+                    <h2 className="text-3xl font-bold text-white mb-6">{isCreating ? 'Criar Novo Produto' : `Editando Produto: ${product.name} (ID: ${product.id})`}</h2>
+
+                    {/* Nome, Preço e Categoria */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-1">Título do Produto</label>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name"
+                                value={formData.name} 
+                                onChange={handleChange} 
+                                required 
+                                className="w-full px-4 py-2 rounded-lg"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="price" className="block text-sm font-medium text-gray-300 mb-1">Preço (R$)</label>
+                            <input 
+                                type="number" 
+                                id="price" 
+                                name="price"
+                                value={formData.price} 
+                                onChange={handleChange} 
+                                required 
+                                step="0.01"
+                                min="0.01"
+                                className="w-full px-4 py-2 rounded-lg"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="category" className="block text-sm font-medium text-gray-300 mb-1">Categoria</label>
+                            <select
+                                id="category"
+                                name="category"
+                                value={formData.category}
+                                onChange={handleChange}
+                                required
+                                className="w-full px-4 py-2 rounded-lg bg-[#374151] border border-[#4b5563] text-[#f9fafb]"
+                            >
+                                {categories.map(cat => (
+                                    <option key={cat} value={cat}>{cat}</option>
+                                ))}
+                                {/* Opção para nova categoria */}
+                                <option value="__NEW_CATEGORY__">-- Nova Categoria --</option>
+                            </select>
+                            {formData.category === '__NEW_CATEGORY__' && (
+                                <input
+                                    type="text"
+                                    name="category"
+                                    placeholder="Digite a nova categoria"
+                                    value={formData.newCategory || ''}
+                                    onChange={(e) => setFormData(prev => ({ ...prev, newCategory: e.target.value }))}
+                                    required
+                                    className="w-full px-4 py-2 rounded-lg mt-2"
+                                />
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Descrição */}
+                    <div>
+                        <label htmlFor="description" className="block text-sm font-medium text-gray-300 mb-1">Descrição</label>
+                        <textarea 
+                            id="description" 
+                            name="description"
+                            value={formData.description} 
+                            onChange={handleChange} 
+                            required 
+                            rows="4"
+                            className="w-full px-4 py-2 rounded-lg"
+                        />
+                    </div>
+
+                    {/* Recursos (Features) */}
+                    <div>
+                        <label htmlFor="featuresArray" className="block text-sm font-medium text-gray-300 mb-1">Recursos (Um por linha)</label>
+                        <textarea 
+                            id="featuresArray" 
+                            name="featuresArray"
+                            value={formData.featuresArray} 
+                            onChange={handleChange} 
+                            required 
+                            rows="6"
+                            className="w-full px-4 py-2 rounded-lg"
+                        />
+                    </div>
+
+                    {/* URLs das Imagens */}
+                    <div className="space-y-4">
+                        <h3 className="text-lg font-semibold text-gray-300">URLs das Imagens</h3>
+                        <div>
+                            <label htmlFor="image_url" className="block text-sm font-medium text-gray-300 mb-1">Imagem Principal (image_url)</label>
+                            <input 
+                                type="text" 
+                                id="image_url" 
+                                name="image_url"
+                                value={formData.image_url} 
+                                onChange={handleChange} 
+                                required 
+                                className="w-full px-4 py-2 rounded-lg"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="image_url_2" className="block text-sm font-medium text-gray-300 mb-1">Imagem 2 (image_url_2)</label>
+                            <input 
+                                type="text" 
+                                id="image_url_2" 
+                                name="image_url_2"
+                                value={formData.image_url_2} 
+                                onChange={handleChange} 
+                                required 
+                                className="w-full px-4 py-2 rounded-lg"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="image_url_3" className="block text-sm font-medium text-gray-300 mb-1">Imagem 3 (image_url_3)</label>
+                            <input 
+                                type="text" 
+                                id="image_url_3" 
+                                name="image_url_3"
+                                value={formData.image_url_3} 
+                                onChange={handleChange} 
+                                required 
+                                className="w-full px-4 py-2 rounded-lg"
+                            />
+                        </div>
+                    </div>
+
+                    {/* Botões de Ação */}
+                    <div className="flex justify-end space-x-4 pt-4">
+                        <button 
+                            type="button" 
+                            onClick={onCancel}
+                            className="px-6 py-2 border border-gray-600 text-gray-300 rounded-lg font-semibold hover:bg-gray-700 transition duration-300 disabled:opacity-50"
+                            disabled={loading}
+                        >
+                            Cancelar
+                        </button>
+                        <button 
+                            type="submit" 
+                            className="px-6 py-2 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition duration-300 disabled:opacity-50"
+                            disabled={loading}
+                        >
+                            {loading ? (
+                                <i className="fas fa-spinner fa-spin mr-2"></i>
+                            ) : (
+                                <i className="fas fa-save mr-2"></i>
+                            )}
+                            {isCreating ? 'Criar Produto' : 'Salvar Alterações'}
+                        </button>
+                    </div>
+                </form>
+            );
+        }
+
+        // Verifica se o usuário é admin antes de renderizar
+        const checkAdmin = async () => {
+            try {
+                const res = await fetch('/api/auth/me');
+                if (!res.ok) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+                const data = await res.json();
+                if (!data.user.is_admin) {
+                    alert('Acesso negado. Você não é um administrador.');
+                    window.location.href = '/';
+                    return;
+                }
+                ReactDOM.render(<AdminProductsApp />, document.getElementById('root'));
+            } catch (error) {
+                console.error('Erro na verificação de admin:', error);
+                window.location.href = '/login.html';
+            }
+        };
+
+        checkAdmin();
+    </script>
+</body>
+</html>

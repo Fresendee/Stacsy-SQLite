@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso à Conta - Stacsy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilo de fundo com gradiente e efeito sutil */
+        body {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        /* Estilo do container principal */
+        .auth-container {
+            max-width: 450px;
+            width: 100%;
+            background: #1f2937;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid #374151;
+            padding: 2.5rem;
+            animation: fadeIn 0.5s ease-out;
+        }
+        /* Animação de entrada */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Estilo de foco para inputs */
+        input:focus {
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.5) !important;
+        }
+        /* Estilo para mensagens de erro/sucesso */
+        .message.error {
+            background-color: #fee2e2;
+            color: #ef4444;
+            border: 1px solid #fca5a5;
+        }
+        .message.success {
+            background-color: #d1fae5;
+            color: #10b981;
+            border: 1px solid #a7f3d0;
+        }
+        /* Estilo para botões de aba */
+        .tab-button.active {
+            border-color: #6366f1 !important;
+            color: #6366f1 !important;
+            background-color: #111827 !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const API_BASE = '/api/auth';
+
+        function AuthApp() {
+            const [user, setUser] = useState(null);
+            const [loading, setLoading] = useState(true);
+            const [tab, setTab] = useState('login'); // login, register, manage
+            const [message, setMessage] = useState({ type: '', text: '' });
+
+            useEffect(() => {
+                checkAuth();
+            }, []);
+
+            const checkAuth = async () => {
+                try {
+                    const res = await fetch(`${API_BASE}/me`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        setUser(data.user);
+                        setTab('manage');
+                    } else {
+                        setUser(null);
+                        setTab('login');
+                    }
+                } catch (err) {
+                    console.error('Erro ao verificar autenticação:', err);
+                    setUser(null);
+                    setTab('login');
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const handleLogout = async () => {
+                try {
+                    await fetch(`${API_BASE}/logout`, { method: 'POST' });
+                    setUser(null);
+                    setTab('login');
+                    setMessage({ type: 'success', text: 'Logout realizado com sucesso.' });
+                } catch (err) {
+                    setMessage({ type: 'error', text: 'Erro ao fazer logout.' });
+                }
+            };
+
+            const handleAuthAction = async (endpoint, body) => {
+                setMessage({ type: '', text: '' });
+                try {
+                    const res = await fetch(`${API_BASE}/${endpoint}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(body)
+                    });
+                    const data = await res.json();
+
+                    if (res.ok) {
+                        setUser(data.user);
+                        setTab('manage');
+                        if (data.redirect) {
+                            window.location.href = data.redirect;
+                            return;
+                        }
+                        setMessage({ type: 'success', text: endpoint === 'register' ? 'Conta criada e login realizado com sucesso!' : 'Login realizado com sucesso!' });
+                    } else {
+                        setMessage({ type: 'error', text: data.error || 'Erro desconhecido.' });
+                    }
+                } catch (err) {
+                    setMessage({ type: 'error', text: 'Erro de conexão com o servidor.' });
+                }
+            };
+
+            const handleUpdateAction = async (body) => {
+                setMessage({ type: '', text: '' });
+                try {
+                    const res = await fetch(`${API_BASE}/update`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(body)
+                    });
+                    const data = await res.json();
+
+                    if (res.ok) {
+                        setUser(data.user);
+                        setMessage({ type: 'success', text: 'Dados atualizados com sucesso!' });
+                    } else {
+                        setMessage({ type: 'error', text: data.error || 'Erro ao atualizar dados.' });
+                    }
+                } catch (err) {
+                    setMessage({ type: 'error', text: 'Erro de conexão com o servidor.' });
+                }
+            };
+
+            if (loading) {
+                return (
+                    <div className="auth-container text-center text-white">
+                        <i className="fas fa-spinner fa-spin text-3xl text-indigo-400"></i>
+                        <h1 className="text-xl mt-3">Carregando...</h1>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="auth-container">
+                    <h1 className="text-3xl font-bold text-center text-white mb-6">
+                        {user ? 'Gerenciar Conta' : 'Acesso à Conta'}
+                    </h1>
+                    
+                    {message.text && <div className={`message p-3 rounded-lg text-sm mb-4 ${message.type}`}>{message.text}</div>}
+
+                    {!user && (
+                        <div className="flex mb-6 border-b border-gray-700">
+                            <button 
+                                className={`flex-1 py-3 text-lg font-semibold border-b-2 border-transparent transition duration-300 hover:text-indigo-400 ${tab === 'login' ? 'tab-button active' : 'text-gray-400'}`} 
+                                onClick={() => setTab('login')}
+                            >
+                                <i className="fas fa-sign-in-alt mr-2"></i> Login
+                            </button>
+                            <button 
+                                className={`flex-1 py-3 text-lg font-semibold border-b-2 border-transparent transition duration-300 hover:text-indigo-400 ${tab === 'register' ? 'tab-button active' : 'text-gray-400'}`} 
+                                onClick={() => setTab('register')}
+                            >
+                                <i className="fas fa-user-plus mr-2"></i> Criar Conta
+                            </button>
+                        </div>
+                    )}
+
+                    {tab === 'login' && <LoginForm onLogin={handleAuthAction} />}
+                    {tab === 'register' && <RegisterForm onRegister={handleAuthAction} />}
+                    {tab === 'manage' && user && <ManageAccountForm user={user} onUpdate={handleUpdateAction} onLogout={handleLogout} />}
+
+                    <a href="index.html" className="block text-center mt-6 text-sm text-gray-400 hover:text-indigo-400 transition">
+                        ← Voltar para a Loja
+                    </a>
+                </div>
+            );
+        }
+
+        function LoginForm({ onLogin }) {
+            const [email, setEmail] = useState('');
+            const [password, setPassword] = useState('');
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                onLogin('login', { email, password });
+            };
+
+            return (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                    <div>
+                        <label htmlFor="login-email" className="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                        <input 
+                            type="email" 
+                            id="login-email" 
+                            value={email} 
+                            onChange={(e) => setEmail(e.target.value)} 
+                            required 
+                            className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            placeholder="seu.email@exemplo.com"
+                        />
+                    </div>
+                    <div>
+                        <label htmlFor="login-password" className="block text-sm font-medium text-gray-300 mb-1">Senha</label>
+                        <input 
+                            type="password" 
+                            id="login-password" 
+                            value={password} 
+                            onChange={(e) => setPassword(e.target.value)} 
+                            required 
+                            className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            placeholder="••••••••"
+                        />
+                    </div>
+                        <div className="text-right text-sm">
+                            <a href="forgot-password.html" className="text-indigo-400 hover:text-indigo-300 transition duration-300">Esqueceu a senha?</a>
+                        </div>
+                        <button type="submit" className="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300 shadow-lg mt-6">
+                        <i className="fas fa-sign-in-alt mr-2"></i> Fazer Login
+                    </button>
+                </form>
+            );
+        }
+
+        function RegisterForm({ onRegister }) {
+            const [email, setEmail] = useState('');
+            const [password, setPassword] = useState('');
+            const [fullName, setFullName] = useState('');
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                onRegister('register', { email, password, fullName });
+            };
+
+            return (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                    <div>
+                        <label htmlFor="register-fullname" className="block text-sm font-medium text-gray-300 mb-1">Nome Completo</label>
+                        <input 
+                            type="text" 
+                            id="register-fullname" 
+                            value={fullName} 
+                            onChange={(e) => setFullName(e.target.value)} 
+                            required 
+                            className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            placeholder="Seu Nome Completo"
+                        />
+                    </div>
+                    <div>
+                        <label htmlFor="register-email" className="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                        <input 
+                            type="email" 
+                            id="register-email" 
+                            value={email} 
+                            onChange={(e) => setEmail(e.target.value)} 
+                            required 
+                            className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            placeholder="seu.email@exemplo.com"
+                        />
+                    </div>
+                    <div>
+                        <label htmlFor="register-password" className="block text-sm font-medium text-gray-300 mb-1">Senha</label>
+                        <input 
+                            type="password" 
+                            id="register-password" 
+                            value={password} 
+                            onChange={(e) => setPassword(e.target.value)} 
+                            required 
+                            className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            placeholder="••••••••"
+                        />
+                    </div>
+                    <button type="submit" className="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300 shadow-lg mt-6">
+                        <i className="fas fa-user-plus mr-2"></i> Criar Conta
+                    </button>
+                </form>
+            );
+        }
+
+        function ManageAccountForm({ user, onUpdate, onLogout }) {
+            const [fullName, setFullName] = useState(user.full_name || '');
+            const [newPassword, setNewPassword] = useState('');
+            const [confirmPassword, setConfirmPassword] = useState('');
+            const [updateMessage, setUpdateMessage] = useState({ type: '', text: '' });
+
+            const handleUpdate = (e) => {
+                e.preventDefault();
+                setUpdateMessage({ type: '', text: '' });
+
+                if (newPassword !== confirmPassword) {
+                    setUpdateMessage({ type: 'error', text: 'As novas senhas não coincidem.' });
+                    return;
+                }
+
+                const updateData = { fullName };
+                if (newPassword) {
+                    updateData.newPassword = newPassword;
+                }
+
+                onUpdate(updateData);
+                setNewPassword('');
+                setConfirmPassword('');
+            };
+
+            return (
+                <div className="space-y-6">
+                    <div className="bg-gray-800 p-4 rounded-lg border border-gray-700">
+                        <h3 className="text-xl font-semibold text-white mb-3">Informações da Conta</h3>
+                        <p className="text-gray-400 mb-1"><strong className="text-indigo-400">Email:</strong> {user.email}</p>
+                        <p className="text-gray-400"><strong className="text-indigo-400">ID:</strong> {user.id}</p>
+                    </div>
+
+                    <form onSubmit={handleUpdate} className="space-y-4 bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h3 className="text-xl font-semibold text-white mb-4">Atualizar Informações</h3>
+                        
+                        {updateMessage.text && <div className={`message p-3 rounded-lg text-sm mb-4 ${updateMessage.type}`}>{updateMessage.text}</div>}
+
+                        <div>
+                            <label htmlFor="manage-fullname" className="block text-sm font-medium text-gray-300 mb-1">Nome Completo</label>
+                            <input 
+                                type="text" 
+                                id="manage-fullname" 
+                                value={fullName} 
+                                onChange={(e) => setFullName(e.target.value)} 
+                                required 
+                                className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="manage-new-password" className="block text-sm font-medium text-gray-300 mb-1">Nova Senha (deixe em branco para não alterar)</label>
+                            <input 
+                                type="password" 
+                                id="manage-new-password" 
+                                value={newPassword} 
+                                onChange={(e) => setNewPassword(e.target.value)} 
+                                className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                placeholder="••••••••"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="manage-confirm-password" className="block text-sm font-medium text-gray-300 mb-1">Confirmar Nova Senha</label>
+                            <input 
+                                type="password" 
+                                id="manage-confirm-password" 
+                                value={confirmPassword} 
+                                onChange={(e) => setConfirmPassword(e.target.value)} 
+                                className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                placeholder="••••••••"
+                            />
+                        </div>
+                        <button type="submit" className="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300 shadow-lg">
+                            <i className="fas fa-save mr-2"></i> Salvar Alterações
+                        </button>
+                    </form>
+                    
+                    <button onClick={onLogout} className="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition duration-300 shadow-lg">
+                        <i className="fas fa-sign-out-alt mr-2"></i> Sair (Logout)
+                    </button>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<AuthApp />, document.getElementById('root'));
+    </script>
+</body>
+</html>

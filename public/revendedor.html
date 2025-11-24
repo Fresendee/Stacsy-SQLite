@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seja um Revendedor - Stacsy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #0a0a0a;
+            border-bottom: 1px solid #1a1a2e;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #e0e0e0;
+            text-decoration: none;
+        }
+
+        .logo-text {
+            background: linear-gradient(90deg, #ff6b6b 0%, #ff6b6b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, #00ff88, #00ccff);
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #0a0a0a;
+            font-size: 0.9rem;
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            border: 1px solid #2a2a3e;
+            border-radius: 6px;
+            padding: 0.25rem;
+        }
+
+        .lang-btn {
+            padding: 0.25rem 0.5rem;
+            background: transparent;
+            border: none;
+            color: #e0e0e0;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 4px;
+            transition: background 0.3s ease, color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .lang-btn:hover {
+            background: #2a2a3e;
+        }
+
+        .lang-btn.active-lang {
+            background: #5b6fff;
+            color: white;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-nav {
+            background: transparent;
+            border: 2px solid #2a2a3e;
+            color: #e0e0e0;
+        }
+
+        .btn-nav:hover {
+            border-color: #5b6fff;
+            background: rgba(91, 111, 255, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00ff88 0%, #00ccff 100%);
+            color: #0a0a0a;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #5b6fff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .benefit-card {
+            background: #1a1a2e;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid #2a2a3e;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff88;
+            box-shadow: 0 8px 24px rgba(0, 255, 136, 0.2);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            color: #ffffff;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card p {
+            color: #a0a0a0;
+            line-height: 1.6;
+        }
+
+        .how-it-works {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 1px solid #2a2a3e;
+        }
+
+        .how-it-works h2 {
+            color: #5b6fff;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00ff88, #00ccff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #0a0a0a;
+            margin: 0 auto 1rem;
+        }
+
+        .step h3 {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: #a0a0a0;
+        }
+
+        .form-section {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 1px solid #2a2a3e;
+        }
+
+        .form-section h2 {
+            color: #5b6fff;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            background: #0a0a0a;
+            border: 1px solid #2a2a3e;
+            border-radius: 6px;
+            color: #e0e0e0;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .header-right {
+                gap: 0.5rem;
+            }
+
+            .btn {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem;
+            }
+        }
+    </style>
+    <script src="i18n.js"></script>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo-icon">S</div>
+            <span class="logo-text">Stacsy</span>
+        </a>
+        <div class="header-right">
+            <div class="language-selector">
+                <button onclick="changeLanguage('pt')" class="lang-btn" id="lang-pt">PT</button>
+                <button onclick="changeLanguage('en')" class="lang-btn" id="lang-en">EN</button>
+            </div>
+            <a href="index.html" class="btn btn-nav" data-i18n="nav.home">Início</a>
+            <a href="sobre.html" class="btn btn-nav" data-i18n="nav.about">Sobre Nós</a>
+            <a href="revendedor.html" class="btn btn-nav" data-i18n="nav.reseller">Seja um Revendedor</a>
+            <a href="contact.html" class="btn btn-nav" data-i18n="nav.contact">Contato</a>
+            <a href="login.html" class="btn btn-primary" data-i18n="nav.login">Login / Criar Conta</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero-section">
+            <h1 data-i18n="reseller.title">💼 Seja um Revendedor Stacsy</h1>
+            <p data-i18n="reseller.subtitle">Ganhe dinheiro revendendo assinaturas premium com suporte completo e preços competitivos</p>
+            <a href="#formulario" class="btn btn-success" style="font-size: 1.1rem; padding: 1rem 2.5rem;">
+                Quero me Tornar Revendedor
+            </a>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3 data-i18n="reseller.benefits.prices.title">Preços Especiais</h3>
+                <p data-i18n="reseller.benefits.prices.text">Acesso a preços exclusivos para revendedores com margens competitivas.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">⚡</div>
+                <h3 data-i18n="reseller.benefits.automation.title">Entrega Automática</h3>
+                <p data-i18n="reseller.benefits.automation.text">Sistema automatizado que entrega as assinaturas instantaneamente aos seus clientes.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">📊</div>
+                <h3 data-i18n="reseller.benefits.panel.title">Painel Administrativo</h3>
+                <p data-i18n="reseller.benefits.panel.text">Gerencie todas as suas vendas e clientes em um painel completo e intuitivo.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🎧</div>
+                <h3 data-i18n="reseller.benefits.support.title">Suporte Dedicado</h3>
+                <p data-i18n="reseller.benefits.support.text">Equipe especializada disponível para ajudar você e seus clientes.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">📚</div>
+                <h3 data-i18n="reseller.benefits.training.title">Treinamento Completo</h3>
+                <p data-i18n="reseller.benefits.training.text">Materiais e orientações para você começar a vender com sucesso.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🎨</div>
+                <h3 data-i18n="reseller.benefits.marketing.title">Material de Marketing</h3>
+                <p data-i18n="reseller.benefits.marketing.text">Artes, templates e conteúdo pronto para suas campanhas.</p>
+            </div>
+        </div>
+
+        <div class="how-it-works">
+            <h2 data-i18n="reseller.how.title">Como Funciona</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 data-i18n="reseller.how.step1.title">Cadastre-se</h3>
+                    <p data-i18n="reseller.how.step1.text">Preencha o formulário e aguarde a aprovação do seu cadastro.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 data-i18n="reseller.how.step2.title">Receba Acesso</h3>
+                    <p data-i18n="reseller.how.step2.text">Após aprovação, você receberá acesso ao painel de revendedor.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 data-i18n="reseller.how.step3.title">Comece a Vender</h3>
+                    <p data-i18n="reseller.how.step3.text">Divulgue seus serviços e comece a lucrar imediatamente.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section" id="formulario">
+            <h2 data-i18n="reseller.form.title">Formulário de Cadastro</h2>
+            <form id="revendedorForm">
+                <div class="form-group">
+                    <label for="nome" data-i18n="reseller.form.name">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" data-i18n="reseller.form.email">E-mail</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefone" data-i18n="reseller.form.phone">Telefone/WhatsApp</label>
+                    <input type="tel" id="telefone" name="telefone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="experiencia" data-i18n="reseller.form.experience">Experiência com Vendas</label>
+                    <select id="experiencia" name="experiencia">
+                        <option value="none" data-i18n="reseller.form.experience.none">Nenhuma</option>
+                        <option value="basic" data-i18n="reseller.form.experience.basic">Básica</option>
+                        <option value="intermediate" data-i18n="reseller.form.experience.intermediate">Intermediária</option>
+                        <option value="advanced" data-i18n="reseller.form.experience.advanced">Avançada</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensagem" data-i18n="reseller.form.why">Por que quer ser revendedor?</label>
+                    <textarea id="mensagem" name="mensagem"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success submit-btn" data-i18n="reseller.form.submit">
+                    Enviar Cadastro
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('revendedorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Formulário enviado com sucesso! Nossa equipe entrará em contato em breve.');
+        });
+    </script>
+</body>
+</html>

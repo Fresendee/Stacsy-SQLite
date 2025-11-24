@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento Confirmado - Stacsy Marketplace</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 60px 40px;
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .success-icon {
+      width: 100px;
+      height: 100px;
+      background: #10b981;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+      animation: scaleIn 0.5s ease-out;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .success-icon svg {
+      width: 60px;
+      height: 60px;
+      stroke: white;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    h1 {
+      color: #1a1a1a;
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .order-info {
+      background: #f3f4f6;
+      border-radius: 12px;
+      padding: 25px;
+      margin: 30px 0;
+      text-align: left;
+    }
+
+    .order-info h2 {
+      color: #374151;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .info-value {
+      color: #1f2937;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .message {
+      color: #6b7280;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 20px 0;
+    }
+
+    .button {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px 40px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      margin-top: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid #f3f4f6;
+      border-top-color: #667eea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+          .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .lang-btn {
+            padding: 0.3rem 0.6rem;
+            border: 2px solid #2a2a3e;
+            color: #e0e0e0;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: #5b6fff;
+            color: white;
+            border-color: #5b6fff;
+        }
+    </style>
+    <script src="lang-redirect.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    
+    <h1>Pagamento Confirmado!</h1>
+    <p class="message">
+      Obrigado pela sua compra! Seu pagamento foi processado com sucesso.
+    </p>
+
+    <div class="order-info" id="orderInfo">
+      <div class="loading"></div>
+      <p style="text-align: center; color: #6b7280; margin-top: 10px;">Carregando informações do pedido...</p>
+    </div>
+
+    <p class="message">
+      Você receberá um email de confirmação em breve com todos os detalhes do seu pedido.
+    </p>
+
+    <a href="/" class="button">Voltar à Loja</a>
+  </div>
+
+  <script>
+    // Obter order_id da URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const orderId = urlParams.get('order_id');
+
+    if (orderId) {
+      // Buscar informações do pedido
+      fetch(`/api/orders/${orderId}`)
+        .then(response => response.json())
+        .then(order => {
+          const orderInfoHtml = `
+            <h2>Detalhes do Pedido</h2>
+            <div class="info-row">
+              <span class="info-label">Número do Pedido</span>
+              <span class="info-value">#${order.id}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Data</span>
+              <span class="info-value">${new Date(order.created_at).toLocaleString('pt-BR')}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Total</span>
+              <span class="info-value">R$ ${order.total_price.toFixed(2)}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Status</span>
+              <span class="info-value">${getStatusText(order.payment_status)}</span>
+            </div>
+            ${order.customer_email ? `
+            <div class="info-row">
+              <span class="info-label">Email</span>
+              <span class="info-value">${order.customer_email}</span>
+            </div>
+            ` : ''}
+          `;
+          
+          document.getElementById('orderInfo').innerHTML = orderInfoHtml;
+        })
+        .catch(error => {
+          console.error('Erro ao buscar pedido:', error);
+          document.getElementById('orderInfo').innerHTML = `
+            <h2>Pedido #${orderId}</h2>
+            <p style="text-align: center; color: #6b7280;">Seu pedido foi confirmado com sucesso!</p>
+          `;
+        });
+    } else {
+      document.getElementById('orderInfo').innerHTML = `
+        <h2>Pedido Confirmado</h2>
+        <p style="text-align: center; color: #6b7280;">Seu pedido foi processado com sucesso!</p>
+      `;
+    }
+
+    function getStatusText(status) {
+      const statusMap = {
+        'pending': 'Pendente',
+        'paid': 'Pago',
+        'processing': 'Em Processamento',
+        'shipped': 'Enviado',
+        'delivered': 'Entregue',
+        'cancelled': 'Cancelado'
+      };
+      return statusMap[status] || status;
+    }
+  </script>
+<script>
+    function changeLanguage(lang) {
+        const currentPath = window.location.pathname;
+        let newPath;
+
+        if (lang === 'en') {
+            if (!currentPath.endsWith('.en.html)) {
+                newPath = currentPath.replace('.html, '.en.html);
+            } else {
+                return;
+            }
+        } else if (lang === 'pt') {
+            if (currentPath.endsWith('.en.html)) {
+                newPath = currentPath.replace('.en.html, '.html);
+            } else {
+                return;
+            }
+        }
+
+        if (newPath) {
+            window.location.href = newPath;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const currentPath = window.location.pathname;
+        const isEnglish = currentPath.endsWith('.en.html);
+
+        const langEn = document.getElementById('lang-en');
+        const langPt = document.getElementById('lang-pt');
+
+        if (langEn && langPt) {
+            if (isEnglish) {
+                langEn.classList.add('active-lang');
+                langPt.classList.remove('active-lang');
+            } else {
+                langPt.classList.add('active-lang');
+                langEn.classList.remove('active-lang');
+            }
+        }
+    });
+</script>
+</body>
+</html>
